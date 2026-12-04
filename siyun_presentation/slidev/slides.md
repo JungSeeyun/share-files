@@ -58,24 +58,63 @@ layout: center
 
 # 컨테이너를 꺼낼 때
 
-<YardAnim scenario="retrieve" />
+<div class="grid grid-cols-2 gap-10 mt-2">
+<div>
+  <div class="legend mb-6"><span><i style="background:var(--blue)"></i>문제없음</span><span><i style="background:var(--red)"></i>오배치 (잘못 쌓인 컨테이너)</span></div>
+  <div class="yard mt-4">
+    <div class="stack"><div class="box">9</div><div class="box">6</div><div class="box">2</div></div>
+    <div class="stack"><div class="box">3</div><div class="box bad">8</div></div>
+    <div class="stack"><div class="box">7</div><div class="box">5</div><div class="box">4</div><div class="box">1</div></div>
+    <div class="stack"></div>
+    <div class="stack"><div class="box">6</div><div class="box">2</div><div class="box bad">5</div></div>
+  </div>
+  <div class="yard-labels"><span>1줄</span><span>2줄</span><span>3줄</span><span>4줄</span><span>5줄</span></div>
+  <p class="muted text-sm mt-4">실제 문제는 줄 10개 × 최대 6층 (그림은 일부)</p>
+</div>
+<div class="flex flex-col gap-6">
+  <div class="flex gap-3"><span class="num">1</span><div><div class="font-bold text-lg">컨테이너마다 '나가는 순서' 번호가 있어요</div><p class="k-slate text-sm">1번이 가장 먼저, 10번이 가장 늦게 나가요</p></div></div>
+  <div class="flex gap-3"><span class="num">2</span><div><div class="font-bold text-lg">크레인은 맨 위에서만 꺼낼 수 있어요</div><p class="k-slate text-sm">아래 것을 꺼내려면 위의 것을 먼저 치워야 해요</p></div></div>
+  <div class="flex gap-3"><span class="num red">3</span><div><div class="font-bold text-lg">먼저 나갈 컨테이너 위에 늦게 나갈 게 있으면 = 오배치</div><p class="k-slate text-sm">2줄: 3번 위에 8번 → 3번을 꺼내려면 8번을 먼저 치워야 해요</p></div></div>
+</div>
+</div>
 
 <!--
-(애니메이션이 한 번 재생됩니다) 야드에는 컨테이너가 줄마다 층층이 쌓여 있고, 컨테이너마다 '나가는 순서' 번호가 있습니다. 1번이 가장 먼저 나갑니다.
-지금 1번이 나갈 차례인데 위에 7번과 8번이 막고 있습니다. 크레인은 맨 위만 들 수 있어서 8번, 7번을 먼저 옆 줄로 치워야 1번이 나갈 수 있습니다. 1개를 꺼내려고 2번이나 옮긴 거죠.
-이렇게 먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 있는 것을 오배치, 잘못 쌓인 컨테이너라고 합니다. 빨간색이 오배치, 파란색이 문제없는 것입니다.
+야드에는 컨테이너가 줄마다 층층이 쌓여 있고, 실제 문제는 줄 10개, 줄마다 최대 6층입니다. 컨테이너마다 '나가는 순서' 번호가 있는데 1번이 가장 먼저 나갑니다. 크레인은 맨 위에서만 꺼낼 수 있기 때문에, 먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 있으면 꺼낼 때 위의 것을 먼저 치워야 합니다. 이렇게 잘못 쌓인 컨테이너를 오배치라고 합니다. 그림에서 빨간색이 오배치입니다.
 -->
 
 ---
 
 # 새 컨테이너가 들어올 때
 
-<YardAnim scenario="arrival" />
+<div class="grid grid-cols-2 gap-10">
+<div>
+  <div class="font-bold text-sm mb-2" style="color:#b7791f">들어올 컨테이너 (도착 순서대로, 미리 알고 있음)</div>
+  <div class="queue"><div class="box new">8</div><div class="box new">2</div><div class="box new">9</div><div class="box new">5</div><div class="box new">1</div><div class="box new">7</div><span class="font-bold" style="color:#b7791f">…</span></div>
+  <div class="text-2xl ml-36 my-1" style="color:#b7791f">⇣</div>
+  <div class="yard">
+    <div class="stack"><div class="box">9</div><div class="box">6</div><div class="box">2</div></div>
+    <div class="stack"><div class="box">3</div><div class="box bad">8</div></div>
+    <div class="stack"><div class="box">7</div><div class="box">5</div><div class="box">4</div><div class="box">1</div></div>
+    <div class="stack"></div>
+    <div class="stack"><div class="box">6</div><div class="box">2</div><div class="box bad">5</div></div>
+  </div>
+  <div class="yard-labels"><span>1줄</span><span>2줄</span><span>3줄</span><span>4줄</span><span>5줄</span></div>
+</div>
+<div class="flex flex-col gap-5">
+  <div class="card">
+    <h3>새 컨테이너는 정해진 규칙이 자동으로 쌓아요</h3>
+    <ul>
+      <li>위에 올려도 오배치가 생기지 않는 줄이 있으면 → 그중 가장 알맞은 줄</li>
+      <li>그런 줄이 없으면 → 가장 덜 손해 보는 줄</li>
+      <li>다 쌓으면 전체 칸의 80%가 차요 (기존 36 + 새 12개)</li>
+    </ul>
+  </div>
+  <div class="card orange"><p class="text-lg" style="color:var(--navy)"><b class="k-orange">핵심</b> &nbsp;지금 야드를 어떻게 정리해 두느냐에 따라 새 컨테이너가 잘 쌓일지가 결정돼요.</p></div>
+</div>
+</div>
 
 <!--
-야드에는 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정하고, 새 컨테이너는 정해진 자동 규칙이 쌓습니다.
-곧 9번이 들어오는데, 그냥 두면 자동 규칙이 4번 위에 놓아서 9번이 오배치가 됩니다. 그런데 9번이 오기 전에 5줄의 3번을 한 번 옮겨 두면, 9번은 10번 위에 안전하게 놓입니다. 이동 비용 0.1을 내고 오배치 1개를 막았으니 이득입니다.
-즉, 새 컨테이너가 오기 전에 몇 번 어떻게 옮겨 둘지를 잘 정하는 게 핵심입니다.
+여기에 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정했습니다. 새 컨테이너는 사람이 고르지 않고 정해진 규칙이 자동으로 쌓는데, 위에 올려도 오배치가 생기지 않는 줄이 있으면 그중 가장 알맞은 줄에, 없으면 가장 덜 손해 보는 줄에 놓습니다. 그래서 새 컨테이너가 오기 전에 야드를 어떻게 정리해 두느냐가 결과를 좌우합니다.
 -->
 
 ---
@@ -88,75 +127,13 @@ layout: center
 
 # 주제
 
-<div class="variant">안 A · 기존 연구와 비교</div>
-
-<div class="grid grid-cols-[1fr_auto_1.15fr] gap-5 items-center">
-<div class="flex flex-col gap-3">
-  <div class="font-bold muted text-sm">기존 연구는</div>
-  <div class="card"><h3>꺼낼 때 다시 쌓기 · 미리 정리하기</h3><p>지금 있는 컨테이너만 봐요 → 새로 들어올 컨테이너는 고려하지 않아요</p></div>
-  <div class="card"><h3>새 컨테이너 자리 정하기</h3><p>이미 있는 컨테이너는 옮기지 않아요</p></div>
-  <div class="card"><h3>공통점</h3><p>'완벽한 정리'나 '최소 이동' 하나만 목표 → 둘 사이 손익은 따지지 않아요</p></div>
-</div>
-<div class="arrow k-orange">→</div>
-<div class="card navy py-6 px-6">
-  <div class="text-sm font-bold k-amber">우리의 주제</div>
-  <div class="text-xl font-bold leading-relaxed mt-2">새로 들어올 컨테이너까지 고려해서,<br/>옮기는 횟수를 아끼며<br/>야드를 미리 정리하는 문제를<br/><span class="k-amber">강화학습으로 풀겠다</span></div>
-  <div class="mt-5 text-sm" style="color:#cadce8">점수 = 줄인 오배치 개수 − 0.1 × 옮긴 횟수</div>
-  <div class="mt-1 text-xs" style="color:#9fb0c4">예: 10개 → 5번 옮겨 2개로 줄이면 (10 − 2) − 0.5 = 7.5점</div>
-</div>
-</div>
-
-<!--
-기존 연구를 보면, 꺼낼 때 다시 쌓거나 미리 정리하는 연구는 지금 있는 컨테이너만 보고 앞으로 들어올 컨테이너는 고려하지 않습니다. 새 컨테이너 자리를 정하는 연구는 이미 있는 컨테이너를 옮기지 않습니다. 또 '완벽한 정리'나 '최소 이동' 하나만 목표로 해서 둘 사이의 손익은 따지지 않습니다.
-그래서 저희 주제는, 새로 들어올 컨테이너까지 고려해서 옮기는 횟수를 아끼며 야드를 미리 정리하는 문제를 강화학습으로 푸는 것입니다. 점수는 줄인 오배치 개수에서 0.1 곱하기 옮긴 횟수를 뺍니다.
--->
-
----
-
-# 주제
-
-<div class="variant">안 B · 주제만</div>
-
-<div class="topic-main">
+<div class="topic-only">
   <div class="topic-kicker">우리가 풀려는 문제</div>
-  <div class="topic-text">새로 들어올 컨테이너까지 고려해서, <b>옮기는 횟수를 아끼며</b><br/>야드를 미리 정리하는 문제를 <span class="k-amber">강화학습으로 풀겠다</span></div>
-</div>
-
-<div class="topic-flow">
-  <div class="tf-box">
-    <div class="tf-label">주어지는 것</div>
-    <b>지금 야드 모습</b>
-    <small>줄 10개 × 최대 6층, 컨테이너마다 나가는 순서 번호</small>
-    <b class="mt-2">들어올 컨테이너 목록</b>
-    <small>번호와 도착 순서를 미리 앎</small>
-  </div>
-  <div class="tf-arrow">→</div>
-  <div class="tf-box ai">
-    <div class="tf-label">AI가 정하는 것</div>
-    <b>무엇을 · 어디로 · 몇 번 옮길지</b>
-    <small>새 컨테이너가 들어오기 전에 미리</small>
-    <b class="mt-2">언제 멈출지</b>
-    <small>더 옮겨도 이득이 없으면 멈춤</small>
-  </div>
-  <div class="tf-arrow">→</div>
-  <div class="tf-box goal">
-    <div class="tf-label">목표</div>
-    <b>새 컨테이너까지 다 쌓았을 때 오배치는 적게</b>
-    <b class="mt-2">옮기는 횟수도 적게</b>
-    <div class="tf-score">점수 = 줄인 오배치 − 0.1 × 옮긴 횟수</div>
-  </div>
-</div>
-
-<div class="topic-keys">
-  <span><i class="k1">1</i>새 컨테이너까지 고려</span>
-  <span><i class="k2">2</i>정리 효과와 이동 비용을 함께</span>
-  <span><i class="k3">3</i>정답 없이 스스로 배우는 강화학습</span>
+  <div class="topic-text">새로 들어올 컨테이너까지 고려해서,<br/><b>옮기는 횟수를 아끼며</b> 야드를 미리 정리하는 문제를<br/><span class="k-amber">강화학습으로 풀겠다</span></div>
 </div>
 
 <!--
-저희가 풀려는 문제는 한 문장으로, 새로 들어올 컨테이너까지 고려해서 옮기는 횟수를 아끼며 야드를 미리 정리하는 문제를 강화학습으로 푸는 것입니다.
-주어지는 것은 지금 야드의 모습과, 번호와 도착 순서를 미리 아는 들어올 컨테이너 목록입니다. AI는 새 컨테이너가 들어오기 전에 무엇을 어디로 몇 번 옮길지, 그리고 언제 멈출지를 정합니다. 목표는 새 컨테이너까지 다 쌓았을 때 오배치를 적게, 옮기는 횟수도 적게 하는 것이고, 점수는 줄인 오배치에서 0.1 곱하기 옮긴 횟수를 뺀 값입니다.
-핵심은 세 가지입니다. 새 컨테이너까지 고려하고, 정리 효과와 이동 비용을 함께 따지며, 정답 없이 스스로 배우는 강화학습으로 푼다는 점입니다.
+그래서 저희가 풀려는 문제는, 새로 들어올 컨테이너까지 고려해서 옮기는 횟수를 아끼며 야드를 미리 정리하는 문제를 강화학습으로 푸는 것입니다.
 -->
 
 ---
