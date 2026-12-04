@@ -223,3 +223,9 @@
 .gamma { margin-top: 1rem; }
 .gamma ul { margin-top: .3rem; }
 .gamma li { font-size: .8rem; line-height: 1.5; }
+
+/* 검토 반영: 보상 공식 위 한 줄, 패널티 카드 안 '왜 이 크기?' */
+.formula-kicker { font-size: .72rem; font-weight: 800; color: var(--orange); margin-bottom: .15rem; }
+.pen .pen-why { margin-top: .55rem; padding: .5rem .65rem; background: #f8fafc; border-radius: 10px; font-size: .74rem; color: var(--slate); }
+.pen .pen-why b { color: var(--navy); }
+.nw { white-space: nowrap; }

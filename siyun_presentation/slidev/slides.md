@@ -123,11 +123,11 @@ layout: center
   <div class="scene good-scene">
     <div class="scene-head"><span class="scene-no blue">B</span>미리 한 번 옮기면</div>
     <YardFrame :stacks="[[6,3],[8,5,2],[7,4,3],[9,8,1],[10,9]]" :mark="['2-2','4-1']" />
-    <p class="scene-cap">5줄의 3번을 옮겨 두면 9번은 10번 위에<br/><b class="k-blue">오배치 0 · 1 − 0.1 = +0.9</b></p>
+    <p class="scene-cap">5줄의 3번을 옮겨 두면 9번은 10번 위에<br/><b class="k-blue">이동 1번으로 오배치 1개를 막음</b></p>
   </div>
 </div>
 
-<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>새 컨테이너가 <b>오기 전에</b> 야드를 어떻게 정리해 두느냐에 따라 오배치가 생기기도, 막히기도 한다</span></div>
+<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>새 컨테이너가 <b>오기 전에</b> 조금만 정리해 두면 오배치를 막을 수 있다</span></div>
 
 <!--
 **새 컨테이너가 오기 전에 조금만 정리해 두면, 오배치를 막을 수 있습니다.**
@@ -181,18 +181,20 @@ class: topic-slide
 
 # 왜 강화학습
 
+<p class="lead"><span class="pick-tag">한 줄로</span><b>정답은 구하기 어렵지만, 연습은 얼마든지 시킬 수 있다</b></p>
+
 <div class="grid grid-cols-[1fr_1.35fr] gap-6 items-center">
 <div class="flex flex-col items-center gap-2">
+  <p class="text-sm k-slate text-center mb-1"><b>강화학습</b> = 직접 해 보고 점수를 받으며,<br/>점수가 높아지는 쪽으로 스스로 배우기</p>
   <div class="card blue text-center w-64"><div class="font-bold text-lg k-blue">야드 시뮬레이터</div><p>규칙대로 결과와 점수를 바로 계산</p></div>
   <div class="flex items-center gap-6 text-sm k-slate font-bold"><span>↓ 지금 야드 모습</span><span>한 수 ↑</span></div>
   <div class="card navy text-center w-64"><div class="font-bold text-lg">AI (크레인)</div><p style="color:#cadce8">보고 → 한 수 두고 → 점수 받기</p></div>
   <div class="k-orange font-bold mt-2">이 반복을 수백만 번 = 연습</div>
 </div>
-<div class="flex flex-col gap-2">
-  <div class="card"><h3>① 컴퓨터로 똑같이 재현 가능</h3><p>규칙이 분명해서, 한 수 둘 때마다 결과와 점수를 바로 계산</p></div>
-  <div class="card"><h3>② 연습 문제를 끝없이 만들 수 있음</h3><p>문제 만드는 기계로 매 판 새 문제 → 정답지 없이도 수백만 판 연습</p></div>
-  <div class="card"><h3>③ 정답 풀이는 구하기 어려움</h3><p>최대 90가지 수 → 10번만 옮겨도 약 10<sup>19</sup>가지 → '해 보고 배우기'가 적합</p></div>
-  <div class="card"><h3>④ 조건을 넣기 쉽고, 배우면 빠름</h3><p>새 컨테이너·이동 비용은 규칙·점수에 넣으면 끝, 배우면 문제당 1초 안에</p></div>
+<div class="flex flex-col gap-3">
+  <div class="card"><h3>① 정답 풀이는 구하기 어려움</h3><p>한 번에 고를 수 있는 수가 최대 90가지 → 10번만 옮겨도 약 10<sup>19</sup>가지 경우</p></div>
+  <div class="card"><h3>② 컴퓨터로 똑같이 재현 가능</h3><p>규칙이 분명해서, 한 수 둘 때마다 결과와 점수를 바로 계산</p></div>
+  <div class="card"><h3>③ 연습 문제를 끝없이 만들 수 있음</h3><p>문제 생성기로 매 판 새 문제 → 정답지 없이도 수백만 판 연습</p></div>
 </div>
 </div>
 
@@ -209,7 +211,7 @@ class: topic-slide
 <div class="grid grid-cols-2 gap-6">
 <div class="card">
   <div class="text-xl font-extrabold k-red">Maskable <span class="text-base font-bold" style="color:var(--navy)">= 둘 수 없는 행동 가리기</span></div>
-  <p class="mt-2">매 순간, 지금 둘 수 없는 행동은 <b>고를 확률을 0으로</b> 막고, 둘 수 있는 행동 안에서만 고른다</p>
+  <p class="mt-2">품절 버튼이 안 눌리는 자판기처럼, 지금 둘 수 없는 행동은 <b>고를 확률을 0으로</b> 막고 둘 수 있는 행동 안에서만 고른다</p>
   <div class="mt-4 flex flex-col gap-1 text-sm">
     <div class="flex items-center gap-2"><span class="w-36">2줄 → 4줄 옮기기</span><div class="h-4 rounded" style="width:140px;background:var(--blue)"></div><span>45%</span></div>
     <div class="flex items-center gap-2"><span class="w-36">5줄 → 3줄 옮기기</span><div class="h-4 rounded" style="width:90px;background:var(--blue)"></div><span>30%</span></div>
@@ -220,7 +222,7 @@ class: topic-slide
 </div>
 <div class="card">
   <div class="text-xl font-extrabold k-blue">PPO <span class="text-base font-bold" style="color:var(--navy)">= 확률을 조금씩 고치며 배우기</span></div>
-  <p class="mt-2">상황을 보고 <b>각 행동을 고를 확률</b>을 직접 배운다</p>
+  <p class="mt-2">상황마다 <b>각 행동을 고를 확률</b>을 배운다</p>
   <div class="flex items-center gap-2 mt-4 text-sm font-bold">
     <div class="card" style="background:var(--blue);color:#fff;padding:.5rem .8rem">해 보기</div><span class="arrow text-base">→</span>
     <div class="card" style="background:var(--teal);color:#fff;padding:.5rem .8rem">점수 보기</div><span class="arrow text-base">→</span>
@@ -255,7 +257,7 @@ layout: center
 
 <RLPentagon />
 
-<p class="foot">+ 할인율 γ = 1 (할인 없음) · 에피소드 = 문제 하나 (멈추기 또는 이동 상한에서 끝)</p>
+<p class="foot">한 수 두고 → 결과와 점수 받고 → 다시 한 수 · 이 반복을 문제 하나가 끝날 때까지 (멈추기 또는 이동 상한)</p>
 
 <!--
 **강화학습은 AI가 한 수 두고, 결과와 점수를 받고, 다시 한 수 두는 반복입니다.** 그 반복을 다섯 가지 요소가 만듭니다.
@@ -270,19 +272,19 @@ layout: center
 <RLPentagon focus="reward" role="한 수를 둘 때마다 시뮬레이터가 주는 점수 → AI는 이 점수의 합이 커지는 쪽으로 행동 확률을 고친다">
 <div class="grid grid-cols-[1.15fr_1fr] gap-6 items-start">
 <div class="flex flex-col gap-3">
-  <div class="formula">보상 = <span class="k-blue">M(옮기기 전) − M(옮긴 후)</span> <span class="muted">− 0.1</span></div>
+  <div class="formula"><div class="formula-kicker">오배치를 줄인 만큼 받는 점수</div>보상 = <span class="k-blue">M(옮기기 전) − M(옮긴 후)</span> <span class="muted">− 0.1</span></div>
   <div class="card soft">
     <h3>M = 예상 오배치</h3>
-    <p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수 → <b>한 수마다 새 컨테이너까지 생각한 점수</b>를 바로 받는다</p>
+    <p>지금 멈추면 결국 생길 오배치 수 (새 컨테이너를 자동 규칙대로 다 쌓은 뒤) → <b>한 수마다 새 컨테이너까지 생각한 점수</b></p>
   </div>
 </div>
 <div class="flex flex-col gap-2">
-  <div class="ex"><span>옮겼더니 M이 20 → 18</span><b class="k-green">+1.9</b></div>
-  <div class="ex"><span>옮겼더니 M이 20 → 17</span><b class="k-green">+2.9</b></div>
-  <div class="ex"><span>멈추기</span><b>0</b></div>
+  <div class="ex"><span>M 20 → 18 (2개 줄임) · 2 − 0.1</span><b class="k-green">+1.9</b></div>
+  <div class="ex"><span>M 20 → 17 (3개 줄임) · 3 − 0.1</span><b class="k-green">+2.9</b></div>
+  <div class="ex"><span>멈추기 (더 옮기지 않음)</span><b>0</b></div>
 </div>
 </div>
-<div class="card soft gamma"><p><b>γ = 1로 정한 이유</b> · 한 판은 반드시 끝나므로 할인 없이 더해야 보상의 합이 우리가 원하는 최종 점수와 같아짐. 학습 곡선이 심하게 흔들리면 γ = 0.999와 보상식 조정 고려</p></div>
+<div class="card soft gamma"><p><b>할인율 γ = 1로 정한 이유</b> <span class="muted">(할인율 = 나중 점수를 얼마나 깎아서 볼지)</span> · 한 판은 반드시 끝나므로 할인 없이 더해야 보상의 합이 우리가 원하는 최종 점수와 같아짐. 학습 곡선이 심하게 흔들리면 γ = 0.999와 보상식 조정 고려</p></div>
 </RLPentagon>
 
 <!--
@@ -298,28 +300,22 @@ layout: center
 # 패널티
 
 <RLPentagon focus="penalty" role="보상에서 빼는 값 → 쓸데없이 옮기거나 끝없이 옮기지 않도록 학습에 브레이크를 건다">
-<div class="grid grid-cols-3 gap-5">
+<div class="grid grid-cols-2 gap-5">
   <div class="pen">
     <div class="pen-num k-orange">−0.1</div>
-    <div class="pen-title">옮길 때마다</div>
-    <p><b>왜?</b> 크레인을 움직이는 비용. 쓸데없는 이동을 줄이기 위해</p>
-    <p class="pen-note">오배치 1개를 줄이면 1 − 0.1 = +0.9로 이득, 못 줄이면 매번 손해</p>
-  </div>
-  <div class="pen">
-    <div class="pen-num k-red">−1.1</div>
-    <div class="pen-title">오배치를 늘리면</div>
-    <p><b>왜?</b> M이 늘어난 만큼 그대로 빼고, 이동 비용까지 더해서</p>
-    <p class="pen-note">예: M 20 → 21이면 −1 − 0.1 = −1.1</p>
+    <div class="pen-title">① 옮길 때마다</div>
+    <p><b>왜?</b> 크레인을 움직이는 비용 → 쓸데없는 이동을 줄이려고</p>
+    <p class="pen-note">오배치 1개 줄이면 <span class="nw">1 − 0.1 = <b class="k-green">+0.9</b></span> 이득 · 못 줄이면 <b>−0.1</b> 손해 · 오히려 늘리면 <span class="nw">−1 − 0.1 = <b class="k-red">−1.1</b></span></p>
+    <p class="pen-why"><b>왜 0.1?</b> 오배치 1개(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p>
   </div>
   <div class="pen">
     <div class="pen-num k-slate">× 3</div>
-    <div class="pen-title">이동 상한 (강제 종료)</div>
+    <div class="pen-title">② 이동 상한 (강제 종료)</div>
     <p><b>왜?</b> 학습 초반 AI는 멈출 줄 몰라 끝없이 옮김</p>
-    <p class="pen-note">처음 컨테이너 수 × 3번에 닿으면 판을 강제로 끝내 학습을 안정적으로</p>
+    <p class="pen-note">처음 컨테이너 수 × 3번에 닿으면 판을 강제로 끝냄</p>
+    <p class="pen-why"><b>왜 × 3?</b> 끝없이 옮기는 것만 끊는 넉넉한 크기. 로그에 상한 도달 비율을 기록해, 학습 후에도 자주 닿으면 상한 부족 또는 멈춤 학습 실패로 판단</p>
   </div>
 </div>
-<div class="card soft mt-4"><p><b>0.1로 정한 이유</b> · 오배치 1개의 가치(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p></div>
-<div class="card soft mt-3"><p><b>× 3으로 정한 이유</b> · 끝없이 옮기는 것만 끊는 넉넉한 크기. 로그에 상한 도달 비율을 기록해, 학습 후에도 자주 닿으면 상한 부족 또는 멈춤 학습 실패로 판단</p></div>
 </RLPentagon>
 
 <!--
@@ -344,7 +340,7 @@ layout: center
 </div>
 <div class="flex flex-col gap-4">
   <div class="card soft"><h3>어떻게?</h3><p>매 순간 6가지 규칙으로 가능한 행동만 표시 → 나머지는 <b>고를 확률 0</b></p></div>
-  <div class="card soft"><h3>효과</h3><p>둘 수 없는 행동을 시도하며 버리는 연습이 없어서 <b>더 빨리, 안정적으로</b> 배운다</p></div>
+  <div class="card soft"><h3>예</h3><p>4줄이 비어 있으면 "4줄에서 꺼내기"는 아예 고를 수 없음 → 연습을 <b>가능한 행동에만</b> 씀</p></div>
   <div class="card soft"><h3>멈추기는?</h3><p>언제나 가능 (가리지 않음)</p></div>
 </div>
 </div>
@@ -368,7 +364,7 @@ layout: center
 
 # 데이터 생성
 
-<p class="lead"><span class="pick-tag">이유</span>다양한 상황을 고려하기 위해서. 하나하나 무작위로만 만들면 늘 '평범한' 야드만 나와서, <b>야드의 성격부터 골라 만드는 상황형</b>을 더해 극단적인 상황까지 골고루 연습하게 했다.</p>
+<p class="lead"><span class="pick-tag">이유</span>무작위로만 만들면 주사위 평균처럼 늘 '평범한' 야드만 나옴 → <b>야드의 성격부터 골라 만드는 상황형</b>을 더해 평범한 상황부터 극단적인 상황까지 골고루 연습</p>
 
 <DataTree />
 
@@ -386,7 +382,7 @@ class: dark-bg
 
 <div class="grid grid-cols-3 gap-4 mt-6">
   <div class="card" style="background:#243247;border:2px solid var(--blue)"><div class="font-bold text-lg k-blue">강화학습 구성</div><p style="color:#cadce8">에이전트 · 환경 · 상태 · 행동 · 보상</p></div>
-  <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">핵심 설정</div><p style="color:#cadce8">보상 · 패널티 · 행동 마스크 / MaskablePPO</p></div>
+  <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">배울 기준</div><p style="color:#cadce8">보상 · 패널티 · 행동 마스크 (MaskablePPO)</p></div>
   <div class="card" style="background:#243247;border:2px solid var(--teal)"><div class="font-bold text-lg k-teal">연습 문제</div><p style="color:#cadce8">무작위형 + 상황형 1,350가지</p></div>
 </div>
 <p class="mt-10 text-2xl font-bold k-amber">다음 · 04 학습</p>

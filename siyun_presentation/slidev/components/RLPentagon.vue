@@ -16,11 +16,11 @@ const { $page, $nav, $renderContext } = useSlideContext()
 const W = 600, H = 350, CX = 300, CY = 182, R = 132, D = 106
 // 시계 방향: 에이전트(위) → 행동 → 환경 → 상태 → 보상
 const NODES = [
-  { key: 'agent', name: '에이전트', sub: '크레인 (AI)', color: '#17212f' },
-  { key: 'action', name: '행동', sub: '옮기기 90 · 쌓기 10 · 멈추기 1', color: '#2f6fdb' },
-  { key: 'env', name: '환경', sub: '야드 시뮬레이터 (줄 10 × 6층)', color: '#2a9d8f' },
-  { key: 'state', name: '상태', sub: '야드 모습 · 들어올 목록 등 147개 숫자', color: '#6b7a90' },
-  { key: 'reward', name: '보상', sub: '오배치 감소 − 0.1', color: '#e8702a' },
+  { key: 'agent', name: '에이전트', sub: '크레인 조종 AI', color: '#17212f' },
+  { key: 'action', name: '행동', sub: '무엇을 어디로 옮길지 · 멈추기', color: '#2f6fdb' },
+  { key: 'env', name: '환경', sub: '야드 시뮬레이터 (10줄 × 6층)', color: '#2a9d8f' },
+  { key: 'state', name: '상태', sub: '지금 야드 모습 + 들어올 컨테이너 목록', color: '#6b7a90' },
+  { key: 'reward', name: '보상', sub: '그 한 수의 점수 (오배치 줄인 만큼)', color: '#e8702a' },
 ].map((n, k) => {
   const a = (-90 + k * 72) * Math.PI / 180
   return { ...n, x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) }
