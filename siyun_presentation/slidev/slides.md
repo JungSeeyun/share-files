@@ -58,63 +58,75 @@ layout: center
 
 # 컨테이너를 꺼낼 때
 
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
-  <div class="legend mb-6"><span><i style="background:var(--blue)"></i>문제없음</span><span><i style="background:var(--red)"></i>오배치 (잘못 쌓인 컨테이너)</span></div>
-  <div class="yard mt-4">
-    <div class="stack"><div class="box">9</div><div class="box">6</div><div class="box">2</div></div>
-    <div class="stack"><div class="box">3</div><div class="box bad">8</div></div>
-    <div class="stack"><div class="box">7</div><div class="box">5</div><div class="box">4</div><div class="box">1</div></div>
-    <div class="stack"></div>
-    <div class="stack"><div class="box">6</div><div class="box">2</div><div class="box bad">5</div></div>
-  </div>
-  <div class="yard-labels"><span>1줄</span><span>2줄</span><span>3줄</span><span>4줄</span><span>5줄</span></div>
-  <p class="muted text-sm mt-4">실제 문제는 줄 10개 × 최대 6층 (그림은 일부)</p>
-</div>
-<div class="flex flex-col gap-6">
-  <div class="flex gap-3"><span class="num">1</span><div><div class="font-bold text-lg">컨테이너마다 '나가는 순서' 번호가 있어요</div><p class="k-slate text-sm">1번이 가장 먼저, 10번이 가장 늦게 나가요</p></div></div>
-  <div class="flex gap-3"><span class="num">2</span><div><div class="font-bold text-lg">크레인은 맨 위에서만 꺼낼 수 있어요</div><p class="k-slate text-sm">아래 것을 꺼내려면 위의 것을 먼저 치워야 해요</p></div></div>
-  <div class="flex gap-3"><span class="num red">3</span><div><div class="font-bold text-lg">먼저 나갈 컨테이너 위에 늦게 나갈 게 있으면 = 오배치</div><p class="k-slate text-sm">2줄: 3번 위에 8번 → 3번을 꺼내려면 8번을 먼저 치워야 해요</p></div></div>
-</div>
+<div class="prob-rules">
+  <span><i class="num-mini">#</i>번호 = 나가는 순서 (1번이 가장 먼저)</span>
+  <span><i class="num-mini">↑</i>크레인은 맨 위만 들 수 있어요</span>
+  <span class="legend-in"><i style="background:var(--blue)"></i>문제없음 <i style="background:var(--red)"></i>오배치</span>
 </div>
 
+<div class="story">
+  <div class="scene">
+    <div class="scene-head"><span class="scene-no">1</span>1번이 나갈 차례</div>
+    <YardFrame :stacks="[[9,6],[1,7,8],[5,4],[],[10,3,2]]" :focus="['1-0']" />
+    <p class="scene-cap">그런데 위에 <b class="k-red">7번 · 8번</b>이 막고 있어요</p>
+  </div>
+  <div class="story-arrow">→</div>
+  <div class="scene">
+    <div class="scene-head"><span class="scene-no">2</span>위의 것부터 치우기</div>
+    <YardFrame :stacks="[[9,6],[1],[5,4],[8,7],[10,3,2]]" :mark="['3-0','3-1']" :focus="['1-0']" />
+    <p class="scene-cap">8번 → 7번을 빈 줄로 <b>(헛수고 2번)</b></p>
+  </div>
+  <div class="story-arrow">→</div>
+  <div class="scene">
+    <div class="scene-head"><span class="scene-no">3</span>이제야 1번이 나감</div>
+    <YardFrame :stacks="[[9,6],[],[5,4],[8,7],[10,3,2]]" :top="[{ col: 1, num: 1, kind: 'out' }]" />
+    <p class="scene-cap">1개를 꺼내려고 <b>2번이나 옮겼어요</b></p>
+  </div>
+</div>
+
+<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 쌓이면 <b>오배치</b> → 꺼낼 때마다 <b>헛수고(추가 이동)</b>가 생겨요</span></div>
+
 <!--
-야드에는 컨테이너가 줄마다 층층이 쌓여 있고, 실제 문제는 줄 10개, 줄마다 최대 6층입니다. 컨테이너마다 '나가는 순서' 번호가 있는데 1번이 가장 먼저 나갑니다. 크레인은 맨 위에서만 꺼낼 수 있기 때문에, 먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 있으면 꺼낼 때 위의 것을 먼저 치워야 합니다. 이렇게 잘못 쌓인 컨테이너를 오배치라고 합니다. 그림에서 빨간색이 오배치입니다.
+야드에는 컨테이너가 줄마다 층층이 쌓여 있고, 실제 문제는 줄 10개, 줄마다 최대 6층입니다. 컨테이너마다 '나가는 순서' 번호가 있고 1번이 가장 먼저 나갑니다. 크레인은 맨 위만 들 수 있습니다.
+지금 1번이 나갈 차례인데 위에 7번과 8번이 막고 있습니다. 그래서 8번, 7번을 먼저 빈 줄로 치워야 1번이 나갈 수 있습니다. 1개를 꺼내려고 2번이나 옮긴 거죠.
+이렇게 먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 있는 것을 오배치, 잘못 쌓인 컨테이너라고 합니다. 빨간색이 오배치, 파란색이 문제없는 것입니다.
 -->
 
 ---
 
 # 새 컨테이너가 들어올 때
 
-<div class="grid grid-cols-2 gap-10">
-<div>
-  <div class="font-bold text-sm mb-2" style="color:#b7791f">들어올 컨테이너 (도착 순서대로, 미리 알고 있음)</div>
-  <div class="queue"><div class="box new">8</div><div class="box new">2</div><div class="box new">9</div><div class="box new">5</div><div class="box new">1</div><div class="box new">7</div><span class="font-bold" style="color:#b7791f">…</span></div>
-  <div class="text-2xl ml-36 my-1" style="color:#b7791f">⇣</div>
-  <div class="yard">
-    <div class="stack"><div class="box">9</div><div class="box">6</div><div class="box">2</div></div>
-    <div class="stack"><div class="box">3</div><div class="box bad">8</div></div>
-    <div class="stack"><div class="box">7</div><div class="box">5</div><div class="box">4</div><div class="box">1</div></div>
-    <div class="stack"></div>
-    <div class="stack"><div class="box">6</div><div class="box">2</div><div class="box bad">5</div></div>
-  </div>
-  <div class="yard-labels"><span>1줄</span><span>2줄</span><span>3줄</span><span>4줄</span><span>5줄</span></div>
-</div>
-<div class="flex flex-col gap-5">
-  <div class="card">
-    <h3>새 컨테이너는 정해진 규칙이 자동으로 쌓아요</h3>
-    <ul>
-      <li>위에 올려도 오배치가 생기지 않는 줄이 있으면 → 그중 가장 알맞은 줄</li>
-      <li>그런 줄이 없으면 → 가장 덜 손해 보는 줄</li>
-      <li>다 쌓으면 전체 칸의 80%가 차요 (기존 36 + 새 12개)</li>
-    </ul>
-  </div>
-  <div class="card orange"><p class="text-lg" style="color:var(--navy)"><b class="k-orange">핵심</b> &nbsp;지금 야드를 어떻게 정리해 두느냐에 따라 새 컨테이너가 잘 쌓일지가 결정돼요.</p></div>
-</div>
+<div class="prob-rules">
+  <span><i class="num-mini new">↓</i>들어올 컨테이너는 번호 · 순서를 미리 알아요</span>
+  <span><i class="num-mini">⚙</i>새 컨테이너는 자동 규칙이 쌓아요</span>
 </div>
 
+<div class="story">
+  <div class="scene">
+    <div class="scene-head"><span class="scene-no">1</span>곧 9번이 들어옴</div>
+    <YardFrame :stacks="[[6,3],[8,5,2],[7,4],[9,8,1],[10,3]]" :top="[{ col: 4, num: 9, kind: 'new' }]" />
+    <p class="scene-cap">늦게 나갈 9번은 어디 놓아도<br/>먼저 나갈 것 위에 앉아요</p>
+  </div>
+  <div class="story-arrow">→</div>
+  <div class="scene bad-scene">
+    <div class="scene-head"><span class="scene-no red">A</span>그냥 두면</div>
+    <YardFrame :stacks="[[6,3],[8,5,2],[7,4,9],[9,8,1],[10,3]]" :mark="['2-2']" />
+    <p class="scene-cap">자동 규칙이 4번 위에 놓아<br/><b class="k-red">9번이 오배치</b></p>
+  </div>
+  <div class="story-vs">vs</div>
+  <div class="scene good-scene">
+    <div class="scene-head"><span class="scene-no blue">B</span>미리 한 번 옮기면</div>
+    <YardFrame :stacks="[[6,3],[8,5,2],[7,4,3],[9,8,1],[10,9]]" :mark="['2-2','4-1']" />
+    <p class="scene-cap">5줄의 3번을 옮겨 두면 9번은 10번 위에<br/><b class="k-blue">오배치 0 · 1 − 0.1 = +0.9</b></p>
+  </div>
+</div>
+
+<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>새 컨테이너가 <b>오기 전에</b> 야드를 어떻게 정리해 두느냐에 따라 오배치가 생기기도, 막히기도 해요</span></div>
+
 <!--
-여기에 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정했습니다. 새 컨테이너는 사람이 고르지 않고 정해진 규칙이 자동으로 쌓는데, 위에 올려도 오배치가 생기지 않는 줄이 있으면 그중 가장 알맞은 줄에, 없으면 가장 덜 손해 보는 줄에 놓습니다. 그래서 새 컨테이너가 오기 전에 야드를 어떻게 정리해 두느냐가 결과를 좌우합니다.
+야드에는 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정하고, 새 컨테이너는 사람이 고르지 않고 정해진 자동 규칙이 쌓습니다. 위에 올려도 오배치가 생기지 않는 줄이 있으면 그중 가장 알맞은 줄에, 없으면 가장 덜 손해 보는 줄에 놓습니다.
+곧 9번이 들어오는데, 그냥 두면 자동 규칙이 4번 위에 놓아서 9번이 오배치가 됩니다. 그런데 9번이 오기 전에 5줄의 3번을 한 번 옮겨 두면, 9번은 10번 위에 안전하게 놓입니다. 이동 비용 0.1을 내고 오배치 1개를 막았으니 0.9만큼 이득입니다.
+즉, 새 컨테이너가 오기 전에 몇 번, 어떻게 옮겨 둘지를 잘 정하는 게 핵심입니다.
 -->
 
 ---
@@ -124,12 +136,29 @@ layout: center
 <SectionTitle :no="2" title="주제 설정" />
 
 ---
+class: topic-slide
+---
 
 # 주제
 
-<div class="topic-only">
-  <div class="topic-kicker">우리가 풀려는 문제</div>
-  <div class="topic-text">새로 들어올 컨테이너까지 고려해서,<br/><b>옮기는 횟수를 아끼며</b> 야드를 미리 정리하는 문제를<br/><span class="k-amber">강화학습으로 풀겠다</span></div>
+<div class="topic2">
+  <div class="topic2-kicker">우리가 풀려는 문제</div>
+  <div class="topic2-text">
+    <span class="hl-amber">새로 들어올 컨테이너</span>까지 고려해서,<br/>
+    <span class="hl-blue">옮기는 횟수를 아끼며</span><br/>
+    야드를 <b>미리 정리하는</b> 문제를<br/>
+    <span class="k-orange">강화학습</span>으로 풀겠다
+  </div>
+</div>
+<div class="topic2-art" aria-hidden="true">
+  <div class="ta-new"></div><div class="ta-drop"></div>
+  <div class="ta-yard">
+    <div class="ta-st"><i></i><i></i><i></i></div>
+    <div class="ta-st"><i></i><i></i></div>
+    <div class="ta-st"><i></i><i></i><i></i><i></i></div>
+    <div class="ta-st"><i></i></div>
+    <div class="ta-st"><i></i><i></i><i></i></div>
+  </div>
 </div>
 
 <!--
@@ -220,39 +249,41 @@ layout: center
 
 # 보상
 
-<RLPentagon focus="reward">
+<RLPentagon focus="reward" role="한 수를 둘 때마다 시뮬레이터가 주는 점수 → AI는 이 점수의 합이 커지는 쪽으로 행동 확률을 고쳐요">
 <div class="grid grid-cols-[1.15fr_1fr] gap-6 items-start">
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-3">
   <div class="formula">보상 = <span class="k-blue">M(옮기기 전) − M(옮긴 후)</span> <span class="muted">− 0.1</span></div>
   <div class="card soft">
     <h3>M = 예상 오배치</h3>
-    <p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수</p>
-    <p class="mt-2"><b>→ 한 수마다 새 컨테이너까지 생각한 점수</b>를 바로 받아요</p>
-  </div>
-  <div class="card soft">
-    <h3>γ = 1 이라서</h3>
-    <p>한 판의 보상을 다 더하면 = (처음 M − 최종 M) − 0.1 × 옮긴 횟수 = 우리가 원하는 최종 점수</p>
+    <p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수 → <b>한 수마다 새 컨테이너까지 생각한 점수</b>를 바로 받아요</p>
   </div>
 </div>
-<div class="flex flex-col gap-3">
+<div class="flex flex-col gap-2">
   <div class="ex"><span>옮겼더니 M이 20 → 18</span><b class="k-green">+1.9</b></div>
   <div class="ex"><span>옮겼더니 M이 20 → 17</span><b class="k-green">+2.9</b></div>
   <div class="ex"><span>멈추기</span><b>0</b></div>
-  <p class="muted text-xs mt-1">오배치를 많이 줄일수록 보상이 커져요</p>
 </div>
+</div>
+<div class="card soft gamma">
+  <h3>할인율 γ = 1 로 정한 이유</h3>
+  <ul>
+    <li><b>한 판은 반드시 끝나요</b> (멈추기 또는 이동 상한) → 할인 없이 더해도 점수가 끝없이 커지지 않아요</li>
+    <li>할인하면(γ &lt; 1) <b>당장 줄이는 수만 좋아하고</b>, 잠깐 비켜 두었다가 나중에 크게 줄이는 수를 덜 쳐줘요</li>
+    <li>γ = 1 이면 한 판 보상의 합 = <b>(처음 M − 최종 M) − 0.1 × 옮긴 횟수</b> = 우리가 원하는 최종 점수 그대로</li>
+  </ul>
 </div>
 </RLPentagon>
 
 <!--
 먼저 보상입니다. 보상은 오배치를 줄인 만큼 줍니다. 기준은 M, 예상 오배치로, 지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수입니다. 그래서 한 수마다 새 컨테이너까지 생각한 점수를 받습니다. M이 20에서 18로 줄면 1.9점, 17로 줄면 2.9점, 멈추면 0점입니다.
-할인율이 1이라서 한 판의 보상을 다 더하면 우리가 원하는 최종 점수와 정확히 같아집니다.
+할인율은 1로 정했습니다. 한 판은 멈추기나 이동 상한으로 반드시 끝나기 때문에 할인하지 않아도 점수가 끝없이 커지지 않습니다. 반대로 할인을 하면 당장 오배치를 줄이는 수만 좋아하고, 잠깐 비켜 두었다가 나중에 크게 줄이는 수를 덜 쳐주게 됩니다. 할인율이 1이면 한 판의 보상을 다 더한 값이 처음 M에서 최종 M을 빼고 이동 비용을 뺀 값, 즉 우리가 원하는 최종 점수와 정확히 같아집니다.
 -->
 
 ---
 
 # 패널티
 
-<RLPentagon focus="penalty">
+<RLPentagon focus="penalty" role="보상에서 빼는 값 → 쓸데없이 옮기거나 끝없이 옮기지 않도록 학습에 브레이크를 걸어요">
 <div class="grid grid-cols-3 gap-5">
   <div class="pen">
     <div class="pen-num k-orange">−0.1</div>
@@ -273,18 +304,20 @@ layout: center
     <p class="pen-note">처음 컨테이너 수 × 3번에 닿으면 판을 강제로 끝내 학습을 안정적으로</p>
   </div>
 </div>
-<div class="card soft mt-5"><p><b>0.1로 정한 이유</b> · 오배치 1개의 가치(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p></div>
+<div class="card soft mt-4"><p><b>0.1로 정한 이유</b> · 오배치 1개의 가치(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p></div>
+<div class="card soft mt-3"><p><b>상한을 × 3으로 정한 이유</b> · 컨테이너가 많을수록 옮길 일도 많아서 <b>문제 크기에 비례</b>하게. 좋은 풀이(빔 탐색)는 평균 약 12번만 옮겨 상한보다 훨씬 적으니, <b>잘하는 풀이는 막지 않고 끝없이 옮기는 것만 끊는</b> 넉넉한 크기</p></div>
 </RLPentagon>
 
 <!--
 보상 안에는 패널티가 들어 있습니다. 첫째, 옮길 때마다 0.1을 뺍니다. 쓸데없는 이동을 줄이기 위해서입니다. 오배치를 1개 줄이면 0.9 이득이지만 못 줄이면 매번 손해가 됩니다. 둘째, 오배치를 오히려 늘리면 늘어난 만큼 빼고 이동 비용까지 더해 −1.1처럼 큰 패널티를 받습니다. 셋째, 학습 초반 AI는 멈출 줄 몰라 끝없이 옮기기 때문에 처음 컨테이너 수의 3배에 닿으면 강제로 판을 끝냅니다.
+0.1은 오배치 1개의 가치인 1점보다 훨씬 작게 잡아서, 줄일 수 있으면 옮기고 못 줄이면 멈추도록 했습니다. 상한은 컨테이너가 많을수록 옮길 일도 많으니 컨테이너 수에 비례하게 했고, 좋은 풀이도 평균 12번 정도만 옮기기 때문에 3배면 잘하는 풀이는 막지 않고 끝없이 옮기는 것만 끊을 수 있습니다.
 -->
 
 ---
 
 # 행동 마스크
 
-<RLPentagon focus="action">
+<RLPentagon focus="action" role="매 순간 시뮬레이터가 둘 수 있는 행동 목록을 알려 줌 → AI는 그 안에서만 골라 헛된 시도 없이 배워요">
 <div class="grid grid-cols-[1.2fr_1fr] gap-6 items-start">
 <div class="mask-grid">
   <div class="mask"><span class="x">✕</span><div><b>빈 줄에서 꺼내기</b><small>꺼낼 컨테이너가 없음</small></div></div>

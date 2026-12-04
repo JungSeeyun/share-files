@@ -10,7 +10,7 @@
 import { computed, nextTick, onUnmounted, ref, unref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
-const props = defineProps({ focus: { type: String, default: '' } })
+const props = defineProps({ focus: { type: String, default: '' }, role: { type: String, default: '' } })
 const { $page, $nav, $renderContext } = useSlideContext()
 
 const W = 600, H = 350, CX = 300, CY = 182, R = 132, D = 106
@@ -90,7 +90,10 @@ onUnmounted(() => timers.forEach(clearTimeout))
 
     <!-- 확대 후 내용 -->
     <div v-if="props.focus" class="rp-detail" :class="{ show }">
-      <div class="rp-crumb"><span class="dot" :style="{ background: fnode.color }" />{{ FOCUS_LABEL[props.focus] }}</div>
+      <div class="rp-head">
+        <div class="rp-crumb"><span class="dot" :style="{ background: fnode.color }" />{{ FOCUS_LABEL[props.focus] }}</div>
+        <div v-if="props.role" class="rp-role"><b>학습에서 역할</b>{{ props.role }}</div>
+      </div>
       <slot />
     </div>
     <!-- 작은 지도 -->
@@ -124,7 +127,10 @@ onUnmounted(() => timers.forEach(clearTimeout))
 .rp-node.hot b, .rp-node.hot small { color: #fff; }
 .rp-detail { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
 .rp-detail.show { opacity: 1; transform: none; pointer-events: auto; }
-.rp-crumb { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; color: #475569; background: #f1f5f9; border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+.rp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.rp-crumb { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; color: #475569; background: #f1f5f9; border-radius: 999px; padding: 4px 12px; flex: none; }
+.rp-role { font-size: .74rem; color: #64748b; word-break: keep-all; }
+.rp-role b { color: #475569; margin-right: .45rem; }
 .rp-crumb .dot { width: 9px; height: 9px; border-radius: 99px; }
 .rp-mini { position: absolute; top: -86px; right: 0; display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity .4s ease .2s; }
 .rp-mini.show { opacity: 1; }
