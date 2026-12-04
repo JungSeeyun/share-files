@@ -1,8 +1,7 @@
 ---
 theme: default
 title: 컨테이너 야드, 미리 정리하기
-info: 문제 인식부터 환경 세팅(모델 구성·시뮬레이션 구성)까지 — 시윤 파트
-author: 시윤
+info: 문제 인식 · 주제 설정 · 환경 세팅 · 학습 · 결과 · 해석과 한계
 fonts:
   sans: Noto Sans KR
   weights: '400,700,800'
@@ -16,7 +15,6 @@ class: dark-bg
 <div>
   <div class="text-5xl font-extrabold leading-tight">컨테이너 야드,<br/>미리 정리하기</div>
   <p class="mt-6 text-lg" style="color:#cadce8">새로 들어올 컨테이너와 옮기는 횟수까지 생각하는 강화학습</p>
-  <p class="text-base" style="color:#cadce8">발표: 시윤 · 석현</p>
 </div>
 <div>
   <div class="flex justify-end mb-2"><div class="stack"><div class="box new">5</div></div></div>
@@ -30,7 +28,7 @@ class: dark-bg
 </div>
 
 <!--
-안녕하세요, 저희 주제는 항구 컨테이너 야드를 '미리 정리하는' 문제입니다. 앞으로 들어올 컨테이너와 크레인이 옮기는 횟수까지 함께 생각하도록 강화학습으로 풀었습니다. 앞부분은 제가, 학습과 결과는 석현이 발표하겠습니다.
+안녕하세요, 저희 주제는 항구 컨테이너 야드를 '미리 정리하는' 문제입니다. 앞으로 들어올 컨테이너와 크레인이 옮기는 횟수까지 함께 생각하도록 강화학습으로 풀었습니다. 
 -->
 
 ---
@@ -38,22 +36,16 @@ class: dark-bg
 # 목차
 
 <div class="toc">
-  <div class="toc-col">
-    <div class="toc-who k-orange">시윤</div>
-    <div class="toc-row"><span class="toc-no">01</span><div><b>문제 인식</b><small>컨테이너를 꺼낼 때 · 새 컨테이너가 들어올 때</small></div></div>
-    <div class="toc-row"><span class="toc-no">02</span><div><b>주제 설정</b><small>주제 · 왜 강화학습 · MaskablePPO</small></div></div>
-    <div class="toc-row"><span class="toc-no">03</span><div><b>환경 세팅</b><small>모델 구성 → 시뮬레이션 구성</small></div></div>
-  </div>
-  <div class="toc-col">
-    <div class="toc-who k-teal">석현</div>
-    <div class="toc-row them"><span class="toc-no">04</span><div><b>학습</b><small>데이터셋 생성 → 알고리즘 적용 → 파인튜닝</small></div></div>
-    <div class="toc-row them"><span class="toc-no">05</span><div><b>결과</b><small>성능 비교</small></div></div>
-    <div class="toc-row them"><span class="toc-no">06</span><div><b>해석 · 한계</b><small>왜 그런 결과가 나왔나 · 남은 과제</small></div></div>
-  </div>
+  <div class="toc-row"><span class="toc-no">01</span><div><b>문제 인식</b><small>컨테이너를 꺼낼 때 · 새 컨테이너가 들어올 때</small></div></div>
+  <div class="toc-row"><span class="toc-no">04</span><div><b>학습</b><small>데이터셋 생성 → 알고리즘 적용 → 파인튜닝</small></div></div>
+  <div class="toc-row"><span class="toc-no">02</span><div><b>주제 설정</b><small>주제 · 왜 강화학습 · MaskablePPO</small></div></div>
+  <div class="toc-row"><span class="toc-no">05</span><div><b>결과</b><small>성능 비교</small></div></div>
+  <div class="toc-row"><span class="toc-no">03</span><div><b>환경 세팅</b><small>모델 구성 → 시뮬레이션 구성</small></div></div>
+  <div class="toc-row"><span class="toc-no">06</span><div><b>해석 · 한계</b><small>왜 그런 결과가 나왔나 · 남은 과제</small></div></div>
 </div>
 
 <!--
-전체 목차입니다. 문제 인식, 주제 설정, 그리고 강화학습이 배울 환경을 만드는 환경 세팅까지 제가 발표하고, 실제 학습과 결과, 해석과 한계는 석현이 발표합니다.
+목차입니다. 문제 인식과 주제 설정, 강화학습이 배울 환경을 만드는 환경 세팅, 그리고 실제 학습과 결과, 해석과 한계 순서로 말씀드리겠습니다.
 -->
 
 ---
@@ -367,77 +359,8 @@ class: dark-bg
   <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">핵심 설정</div><p style="color:#cadce8">보상 · 패널티 · 행동 마스크 / MaskablePPO</p></div>
   <div class="card" style="background:#243247;border:2px solid var(--teal)"><div class="font-bold text-lg k-teal">연습 문제</div><p style="color:#cadce8">무작위형 + 상황형 1,350가지</p></div>
 </div>
-<p class="mt-10 text-2xl font-bold k-amber">04 학습 → 석현</p>
+<p class="mt-10 text-2xl font-bold k-amber">다음 · 04 학습</p>
 
 <!--
-정리하면, 강화학습 구성과 핵심 설정, 그리고 연습 문제까지 환경 세팅을 마쳤습니다. 이 환경에서 실제로 어떻게 학습했고 어떤 결과가 나왔는지는 석현이 이어서 발표하겠습니다.
+정리하면, 강화학습 구성과 핵심 설정, 그리고 연습 문제까지 환경 세팅을 마쳤습니다. 이제 이 환경에서 실제로 어떻게 학습했는지 말씀드리겠습니다.
 -->
-
----
-
-# 부록 ① 강화학습 세부 설정
-
-| 항목 | 설정 | 이유 |
-|---|---|---|
-| 행동 번호 | 옮기기 K(K−1) + 쌓기 K + 멈추기 1 = K² + 1 (줄 10개면 101) | 모든 경우를 정해진 번호로 |
-| 행동 마스크 6가지 | 빈 줄에서 꺼내기, 꽉 찬 줄에 놓기, 같은 줄, 없는 줄 사용, 쌓기 행동, 방금 놓은 줄에서 바로 꺼내기 | 헛된 시도 방지 (없는 줄은 10·20·40을 한 모델로 할 때만 쓰던 규칙) |
-| 상태 | 야드 60 + 실제 줄 표시 10 + 들어올 목록 36 + 줄별 요약 30 + 방금 놓은 줄 10 + 남은 이동 1 = 147 | 0~1로 맞춰 이어 붙임 |
-| 보상 | 한 수마다 M(이동 전) − M(이동 후) − 0.1, 멈추면 0 | M = 지금 멈추고 새 컨테이너를 쌓았을 때의 오배치 |
-| 에피소드 종료 | 멈추기 또는 이동이 처음 컨테이너 수 × 3에 닿을 때 | 끝없이 옮기기 방지 |
-| 할인율 γ | 1 | 보상 합 = 최종 점수 |
-| 새 컨테이너 자동 규칙 | 6층 미만 줄 중, 위에 올려도 오배치가 안 생기는 가장 딱 맞는 줄 → 없으면 가장 덜 손해 보는 줄 | 적재는 AI가 아니라 규칙이 담당 |
-
----
-
-# 부록 ② 상황형 성격 6가지
-
-<div class="grid grid-cols-[1.6fr_1fr] gap-5">
-<div>
-
-| 대상 | 성격 | 고르는 경우 |
-|---|---|---|
-| 지금 있는 컨테이너 | 쌓인 모양 | 높이 고름 / 들쭉날쭉 / 들쭉날쭉 + 빈 줄 |
-| | 정렬 정도 | 잘 정렬 / 뒤죽박죽 / 거꾸로 |
-| | 번호 분포 | 급한 것 많음 / 느긋한 것 많음 / 고름 / 가운데 / 양 끝 |
-| 기존 : 새 비율 | 얼마나 차 있나 | 75 : 25 / 25 : 75 |
-| 새로 올 컨테이너 | 도착 순서 | 늦게 나갈 것부터 / 무작위 / 일찍 나갈 것부터 |
-| | 번호 분포 | (위와 같은 5가지) |
-
-<p class="muted text-sm mt-2">3 × 3 × 5 × 2 × 3 × 5 = <b>1,350가지 상황</b> · 10%는 연습에서 빼고 시험에만</p>
-</div>
-<div class="flex flex-col gap-3">
-  <div class="card"><h3>번호 분포</h3><p>Beta 분포로 뽑음. 예: 급한 것 많음 = Beta(1, 3) → 1~3에 몰림 (평균 약 3.0)</p></div>
-  <div class="card"><h3>정렬에 '흔들림'</h3><p>번호표에 작은 흔들림(σ 0~3)을 더해 줄 세움 → '거의 정렬'부터 '꽤 섞임'까지. 실제 정렬 정도는 τ(−1~+1)로 기록</p></div>
-  <div class="card"><h3>기존 · 새 관계</h3><p>새 번호 평균 − 기존 평균 ≥ 1 → S1, ≤ −1 → S2, 나머지 mixed</p></div>
-</div>
-</div>
-
----
-
-# 부록 ③ MaskablePPO 설정값
-
-| 항목 | 값 | 쉽게 말하면 |
-|---|---|---|
-| 학습 도구 | MaskablePPO (sb3-contrib 공개 라이브러리) | 둘 수 없는 행동을 가리는 기능이 있는 PPO |
-| 할인율 γ | 1.0 | 기본값에서 바꾼 유일한 값 |
-| 학습률 | 0.0003 | 한 번에 고치는 정도 (기본값) |
-| 한 번에 모으는 경험 | 2,048수 → 64개씩 나눠 10번 반복 학습 | 기본값 |
-| 한 번에 바뀌는 양 제한 (clip) | 0.2 | 확률을 한 번에 20% 넘게 못 바꿈 (기본값) |
-| 신경망 | 입력 → 64 → 64 → 출력 | 기본 크기 |
-
-<p class="muted text-sm mt-4">처음 학습(PPO 단독)의 설정. 최종 모델의 학습 설정은 석현 파트에서 다뤄요.</p>
-
----
-
-# 부록 ④ (석현 파트용) 우리 최종 모델
-
-<div class="flex items-center gap-3 mt-6">
-  <div class="card flex-1" style="min-height:170px;border:2px solid var(--amber)"><div class="text-2xl font-extrabold k-amber">빔 탐색</div><div class="font-bold mt-2">모범 답안 만들기</div><p class="mt-1">꼼꼼한 계산법이 연습 문제 2만 개를 풀어 '모범 풀이'를 남겨요</p></div>
-  <div class="text-3xl font-bold muted">+</div>
-  <div class="card flex-1" style="min-height:170px;border:2px solid var(--orange)"><div class="text-2xl font-extrabold k-orange">IL</div><div class="font-bold mt-2">모범 답안 따라 하기</div><p class="mt-1">매 순간 '이 상황엔 이 행동'을 따라 배워요</p></div>
-  <div class="text-3xl font-bold muted">+</div>
-  <div class="card flex-1" style="min-height:170px;border:2px solid var(--teal)"><div class="text-2xl font-extrabold k-teal">PPO</div><div class="font-bold mt-2">스스로 연습하기</div><p class="mt-1">직접 풀고 점수를 보며 고쳐 나가요</p></div>
-  <div class="text-2xl font-bold muted">→</div>
-  <div class="card text-center text-white text-xl font-bold" style="background:var(--orange);padding:2rem 1.2rem">우리 모델<br/>IL + PPO</div>
-</div>
-<p class="muted text-sm mt-4">팀 요청 그림. 석현 파트 마지막에 쓰도록 옮겨 두었어요.</p>

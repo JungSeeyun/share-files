@@ -132,7 +132,7 @@
 .mask .x { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 999px; background: #fdecec; color: var(--red); display: flex; align-items: center; justify-content: center; font-weight: 800; }
 
 /* ---------- 목차 ---------- */
-.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: .6rem; }
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 1.2rem; }
 .toc-col { display: flex; flex-direction: column; gap: 12px; }
 .toc-who { font-size: .78rem; font-weight: 800; letter-spacing: .04em; border-bottom: 2px solid currentColor; padding-bottom: 4px; }
 .toc-row { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); border-radius: 14px; padding: .75rem 1rem; }

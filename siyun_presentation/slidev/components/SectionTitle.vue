@@ -5,8 +5,8 @@
 <script setup>
 defineProps({ no: { type: Number, required: true }, title: { type: String, required: true }, sub: { type: String, default: '' } })
 const TOC = [
-  { t: '문제 인식', who: '시윤' }, { t: '주제 설정', who: '시윤' }, { t: '환경 세팅', who: '시윤' },
-  { t: '학습', who: '석현' }, { t: '결과', who: '석현' }, { t: '해석 · 한계', who: '석현' },
+  { t: '문제 인식' }, { t: '주제 설정' }, { t: '환경 세팅' },
+  { t: '학습' }, { t: '결과' }, { t: '해석 · 한계' },
 ]
 </script>
 
@@ -15,7 +15,7 @@ const TOC = [
     <div class="st-no">{{ String(no).padStart(2, '0') }}</div>
     <div class="st-title">{{ title }}<span v-if="sub" class="st-sub"> · {{ sub }}</span></div>
     <div class="st-strip">
-      <div v-for="(s, k) in TOC" :key="k" class="st-item" :class="{ on: k + 1 === no, done: k + 1 < no, them: s.who === '석현' }">
+      <div v-for="(s, k) in TOC" :key="k" class="st-item" :class="{ on: k + 1 === no, done: k + 1 < no }">
         <span>{{ String(k + 1).padStart(2, '0') }}</span>{{ s.t }}
       </div>
     </div>
@@ -32,5 +32,4 @@ const TOC = [
 .st-item span { margin-right: .35rem; font-weight: 800; }
 .st-item.done { color: #64748b; border-color: #fbd5bd; }
 .st-item.on { color: var(--orange); border-color: var(--orange); }
-.st-item.them { border-color: #d5ece9; }
 </style>
