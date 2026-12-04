@@ -211,7 +211,7 @@ class: topic-slide
 <div class="grid grid-cols-2 gap-6">
 <div class="card">
   <div class="text-xl font-extrabold k-red">Maskable <span class="text-base font-bold" style="color:var(--navy)">= 둘 수 없는 행동 가리기</span></div>
-  <p class="mt-2">품절 버튼이 안 눌리는 자판기처럼, 지금 둘 수 없는 행동은 <b>고를 확률을 0으로</b> 막고 둘 수 있는 행동 안에서만 고른다</p>
+  <p class="mt-2">매 순간, 지금 둘 수 없는 행동은 <b>고를 확률을 0으로</b> 막고, 둘 수 있는 행동 안에서만 고른다</p>
   <div class="mt-4 flex flex-col gap-1 text-sm">
     <div class="flex items-center gap-2"><span class="w-36">2줄 → 4줄 옮기기</span><div class="h-4 rounded" style="width:140px;background:var(--blue)"></div><span>45%</span></div>
     <div class="flex items-center gap-2"><span class="w-36">5줄 → 3줄 옮기기</span><div class="h-4 rounded" style="width:90px;background:var(--blue)"></div><span>30%</span></div>
