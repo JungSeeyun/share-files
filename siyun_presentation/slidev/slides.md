@@ -56,65 +56,37 @@ class: dark-bg
 -->
 
 ---
+clicks: 4
+---
 
-# 컨테이너 야드는 이렇게 생겼어요
+# 컨테이너를 꺼낼 때 생기는 문제
 
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
-  <div class="legend mb-6"><span><i style="background:var(--orange)"></i>제자리</span><span><i style="background:var(--red)"></i>잘못 쌓인 컨테이너</span></div>
-  <div class="yard mt-4">
-    <div class="stack"><div class="box">9</div><div class="box">6</div><div class="box">2</div></div>
-    <div class="stack"><div class="box">3</div><div class="box bad">8</div></div>
-    <div class="stack"><div class="box">7</div><div class="box">5</div><div class="box">4</div><div class="box">1</div></div>
-    <div class="stack"></div>
-    <div class="stack"><div class="box">6</div><div class="box">2</div><div class="box bad">5</div></div>
-  </div>
-  <div class="yard-labels"><span>1줄</span><span>2줄</span><span>3줄</span><span>4줄</span><span>5줄</span></div>
-  <p class="muted text-sm mt-4">실제 문제는 줄 10개 × 최대 6층 (그림은 일부)</p>
-</div>
-<div class="flex flex-col gap-6">
-  <div class="flex gap-3"><span class="num">1</span><div><div class="font-bold text-lg">컨테이너마다 '나가는 순서' 번호가 있어요</div><p class="k-slate">1번이 가장 먼저, 10번이 가장 늦게 나가요</p></div></div>
-  <div class="flex gap-3"><span class="num">2</span><div><div class="font-bold text-lg">크레인은 맨 위에서만 꺼낼 수 있어요</div><p class="k-slate">아래 것을 꺼내려면 위의 것을 먼저 치워야 해요</p></div></div>
-  <div class="flex gap-3"><span class="num red">3</span><div><div class="font-bold text-lg">먼저 나갈 컨테이너 위에 늦게 나갈 게 있으면 = 잘못 쌓임</div><p class="k-slate">2줄: 3번 위에 8번 → 3번을 꺼내려면 8번을 치워야 해요</p></div></div>
-</div>
-</div>
+<YardAnim scenario="retrieve" />
 
 <!--
-야드에는 컨테이너가 줄마다 층층이 쌓여 있습니다. 실제 문제는 줄 10개, 줄마다 최대 6층입니다. 컨테이너마다 '나가는 순서' 번호가 있고 1번이 가장 먼저 나갑니다. 크레인은 맨 위에서만 꺼낼 수 있어서, 먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 있으면 위의 것을 먼저 치워야 합니다. 이런 컨테이너를 '잘못 쌓인 컨테이너'라고 부르겠습니다. 좋은 줄은 아래로 갈수록 번호가 큰 모양입니다.
+(클릭할 때마다 한 장면씩) 야드에는 컨테이너가 줄마다 층층이 쌓여 있고, 컨테이너마다 '나가는 순서' 번호가 있습니다. 1번이 가장 먼저 나갑니다.
+[클릭 전] 지금 1번이 나갈 차례인데, 위에 7번과 8번이 막고 있습니다.
+[클릭 1] 크레인은 맨 위만 들 수 있어서 8번을 먼저 빈 줄로 옮깁니다.
+[클릭 2] 7번도 치웁니다.
+[클릭 3] 이제야 1번이 나갑니다. 1개를 꺼내려고 2번이나 옮겼습니다.
+[클릭 4] 이렇게 먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 있는 것을 '잘못 쌓인 컨테이너'라고 부릅니다. 꺼낼 때마다 헛수고가 생깁니다.
 -->
 
 ---
+clicks: 5
+---
 
-# 새 컨테이너가 계속 들어와요
+# 새 컨테이너가 들어올 때
 
-<div class="grid grid-cols-2 gap-10">
-<div>
-  <div class="font-bold k-teal text-sm mb-2">들어올 컨테이너 (도착 순서대로, 미리 알고 있음)</div>
-  <div class="queue"><div class="box new">8</div><div class="box new">2</div><div class="box new">9</div><div class="box new">5</div><div class="box new">1</div><div class="box new">7</div><span class="k-teal font-bold">…</span></div>
-  <div class="k-teal text-2xl ml-36 my-1">⇣</div>
-  <div class="yard">
-    <div class="stack"><div class="box">9</div><div class="box">6</div><div class="box">2</div></div>
-    <div class="stack"><div class="box">3</div><div class="box bad">8</div></div>
-    <div class="stack"><div class="box">7</div><div class="box">5</div><div class="box">4</div><div class="box">1</div></div>
-    <div class="stack"></div>
-    <div class="stack"><div class="box">6</div><div class="box">2</div><div class="box bad">5</div></div>
-  </div>
-</div>
-<div class="flex flex-col gap-5">
-  <div class="card">
-    <h3>새 컨테이너는 정해진 규칙이 자동으로 쌓아요</h3>
-    <ul>
-      <li>위에 올려도 잘못 쌓이지 않는 줄이 있으면 → 그중 가장 알맞은 줄</li>
-      <li>그런 줄이 없으면 → 가장 덜 손해 보는 줄</li>
-      <li>다 쌓으면 전체 칸의 80%가 차요 (기존 36 + 새 12개)</li>
-    </ul>
-  </div>
-  <div class="card orange"><p class="text-lg" style="color:var(--navy)"><b class="k-orange">핵심</b> &nbsp;지금 야드를 어떻게 정리해 두느냐에 따라 새 컨테이너가 잘 쌓일지가 결정돼요.</p></div>
-</div>
-</div>
+<YardAnim scenario="arrival" />
 
 <!--
-여기에 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정했습니다. 새 컨테이너는 정해진 규칙이 자동으로 쌓는데, 위에 올려도 잘못 쌓이지 않는 줄이 있으면 그중 가장 알맞은 줄에, 없으면 가장 덜 손해 보는 줄에 놓습니다. 그래서 새 컨테이너가 오기 전에 야드를 어떻게 정리해 두느냐가 결과를 좌우합니다.
+[클릭 전] 야드에는 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정합니다. 곧 9번, 늦게 나가는 컨테이너가 들어오는데 지금은 어느 줄 위에 놓아도 더 일찍 나갈 컨테이너를 깔고 앉게 됩니다.
+[클릭 1] 새 컨테이너는 사람이 고르지 않고 자동 규칙이 쌓습니다. 위에 올려도 문제없는 줄이 없으니 가장 덜 손해 보는 3줄에 놓고, 9번이 잘못 쌓입니다.
+[클릭 2] 다시 처음으로 돌아가 보겠습니다.
+[클릭 3] 9번이 오기 전에 5줄 맨 위 3번을 3줄로 한 번 옮겨 둡니다. 이동 1번이라 0.1점을 냅니다.
+[클릭 4] 이제 9번은 10번 위에 안전하게 놓입니다. 잘못 쌓임 1개를 막았으니 1 − 0.1 = 0.9점 이득입니다.
+[클릭 5] 이게 저희가 풀 문제입니다. 새 컨테이너가 오기 전에, 몇 번 어떻게 옮겨 둘지 정하는 것입니다.
 -->
 
 ---
