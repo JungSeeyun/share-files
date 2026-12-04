@@ -60,7 +60,7 @@ layout: center
 
 <div class="prob-rules">
   <span><i class="num-mini">#</i>번호 = 나가는 순서 (1번이 가장 먼저)</span>
-  <span><i class="num-mini">↑</i>크레인은 맨 위만 들 수 있어요</span>
+  <span><i class="num-mini">↑</i>크레인은 맨 위만 들 수 있다</span>
   <span class="legend-in"><i style="background:var(--blue)"></i>문제없음 <i style="background:var(--red)"></i>오배치</span>
 </div>
 
@@ -68,7 +68,7 @@ layout: center
   <div class="scene">
     <div class="scene-head"><span class="scene-no">1</span>1번이 나갈 차례</div>
     <YardFrame :stacks="[[9,6],[1,7,8],[5,4],[],[10,3,2]]" :focus="['1-0']" />
-    <p class="scene-cap">그런데 위에 <b class="k-red">7번 · 8번</b>이 막고 있어요</p>
+    <p class="scene-cap">그런데 위에 <b class="k-red">7번 · 8번</b>이 막고 있다</p>
   </div>
   <div class="story-arrow">→</div>
   <div class="scene">
@@ -80,11 +80,11 @@ layout: center
   <div class="scene">
     <div class="scene-head"><span class="scene-no">3</span>이제야 1번이 나감</div>
     <YardFrame :stacks="[[9,6],[],[5,4],[8,7],[10,3,2]]" :top="[{ col: 1, num: 1, kind: 'out' }]" />
-    <p class="scene-cap">1개를 꺼내려고 <b>2번이나 옮겼어요</b></p>
+    <p class="scene-cap">1개를 꺼내려고 <b>2번이나 옮김</b></p>
   </div>
 </div>
 
-<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 쌓이면 <b>오배치</b> → 꺼낼 때마다 <b>헛수고(추가 이동)</b>가 생겨요</span></div>
+<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>먼저 나갈 컨테이너 위에 늦게 나갈 컨테이너가 쌓이면 <b>오배치</b> → 꺼낼 때마다 <b>헛수고(추가 이동)</b>가 생긴다</span></div>
 
 <!--
 야드에는 컨테이너가 줄마다 층층이 쌓여 있고, 실제 문제는 줄 10개, 줄마다 최대 6층입니다. 컨테이너마다 '나가는 순서' 번호가 있고 1번이 가장 먼저 나갑니다. 크레인은 맨 위만 들 수 있습니다.
@@ -97,15 +97,15 @@ layout: center
 # 새 컨테이너가 들어올 때
 
 <div class="prob-rules">
-  <span><i class="num-mini new">↓</i>들어올 컨테이너는 번호 · 순서를 미리 알아요</span>
-  <span><i class="num-mini">⚙</i>새 컨테이너는 자동 규칙이 쌓아요</span>
+  <span><i class="num-mini new">↓</i>들어올 컨테이너는 번호 · 순서를 미리 안다</span>
+  <span><i class="num-mini">⚙</i>새 컨테이너는 자동 규칙이 쌓는다</span>
 </div>
 
 <div class="story">
   <div class="scene">
     <div class="scene-head"><span class="scene-no">1</span>곧 9번이 들어옴</div>
     <YardFrame :stacks="[[6,3],[8,5,2],[7,4],[9,8,1],[10,3]]" :top="[{ col: 4, num: 9, kind: 'new' }]" />
-    <p class="scene-cap">늦게 나갈 9번은 어디 놓아도<br/>먼저 나갈 것 위에 앉아요</p>
+    <p class="scene-cap">늦게 나갈 9번은 어디 놓아도<br/>먼저 나갈 것 위에 앉는다</p>
   </div>
   <div class="story-arrow">→</div>
   <div class="scene bad-scene">
@@ -121,7 +121,7 @@ layout: center
   </div>
 </div>
 
-<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>새 컨테이너가 <b>오기 전에</b> 야드를 어떻게 정리해 두느냐에 따라 오배치가 생기기도, 막히기도 해요</span></div>
+<div class="sum-line"><span class="sum-tag">한 줄 요약</span><span>새 컨테이너가 <b>오기 전에</b> 야드를 어떻게 정리해 두느냐에 따라 오배치가 생기기도, 막히기도 한다</span></div>
 
 <!--
 야드에는 새 컨테이너가 계속 들어옵니다. 번호와 도착 순서는 미리 안다고 가정하고, 새 컨테이너는 사람이 고르지 않고 정해진 자동 규칙이 쌓습니다. 위에 올려도 오배치가 생기지 않는 줄이 있으면 그중 가장 알맞은 줄에, 없으면 가장 덜 손해 보는 줄에 놓습니다.
@@ -177,10 +177,10 @@ class: topic-slide
   <div class="k-orange font-bold mt-2">이 반복을 수백만 번 = 연습</div>
 </div>
 <div class="flex flex-col gap-2">
-  <div class="card"><h3>① 컴퓨터로 똑같이 재현할 수 있어요</h3><p>규칙이 분명해서, 한 수 둘 때마다 결과와 점수를 바로 계산해요</p></div>
-  <div class="card"><h3>② 연습 문제를 끝없이 만들 수 있어요</h3><p>문제 만드는 기계로 매 판 새 문제 → 정답지 없이도 수백만 판 연습</p></div>
-  <div class="card"><h3>③ 정답 풀이는 구하기 어려워요</h3><p>최대 90가지 수 → 10번만 옮겨도 약 10<sup>19</sup>가지 → '해 보고 배우기'가 맞아요</p></div>
-  <div class="card"><h3>④ 조건을 넣기 쉽고, 배우면 빨라요</h3><p>새 컨테이너·이동 비용은 규칙·점수에 넣으면 끝, 배우면 문제당 1초 안에</p></div>
+  <div class="card"><h3>① 컴퓨터로 똑같이 재현 가능</h3><p>규칙이 분명해서, 한 수 둘 때마다 결과와 점수를 바로 계산</p></div>
+  <div class="card"><h3>② 연습 문제를 끝없이 만들 수 있음</h3><p>문제 만드는 기계로 매 판 새 문제 → 정답지 없이도 수백만 판 연습</p></div>
+  <div class="card"><h3>③ 정답 풀이는 구하기 어려움</h3><p>최대 90가지 수 → 10번만 옮겨도 약 10<sup>19</sup>가지 → '해 보고 배우기'가 적합</p></div>
+  <div class="card"><h3>④ 조건을 넣기 쉽고, 배우면 빠름</h3><p>새 컨테이너·이동 비용은 규칙·점수에 넣으면 끝, 배우면 문제당 1초 안에</p></div>
 </div>
 </div>
 
@@ -196,7 +196,7 @@ class: topic-slide
 <div class="grid grid-cols-2 gap-6">
 <div class="card">
   <div class="text-xl font-extrabold k-red">Maskable <span class="text-base font-bold" style="color:var(--navy)">= 둘 수 없는 행동 가리기</span></div>
-  <p class="mt-2">매 순간, 지금 둘 수 없는 행동은 <b>고를 확률을 0으로</b> 막고, 둘 수 있는 행동 안에서만 골라요</p>
+  <p class="mt-2">매 순간, 지금 둘 수 없는 행동은 <b>고를 확률을 0으로</b> 막고, 둘 수 있는 행동 안에서만 고른다</p>
   <div class="mt-4 flex flex-col gap-1 text-sm">
     <div class="flex items-center gap-2"><span class="w-36">2줄 → 4줄 옮기기</span><div class="h-4 rounded" style="width:140px;background:var(--blue)"></div><span>45%</span></div>
     <div class="flex items-center gap-2"><span class="w-36">5줄 → 3줄 옮기기</span><div class="h-4 rounded" style="width:90px;background:var(--blue)"></div><span>30%</span></div>
@@ -207,13 +207,13 @@ class: topic-slide
 </div>
 <div class="card">
   <div class="text-xl font-extrabold k-blue">PPO <span class="text-base font-bold" style="color:var(--navy)">= 확률을 조금씩 고치며 배우기</span></div>
-  <p class="mt-2">상황을 보고 <b>각 행동을 고를 확률</b>을 직접 배워요</p>
+  <p class="mt-2">상황을 보고 <b>각 행동을 고를 확률</b>을 직접 배운다</p>
   <div class="flex items-center gap-2 mt-4 text-sm font-bold">
     <div class="card" style="background:var(--blue);color:#fff;padding:.5rem .8rem">해 보기</div><span class="arrow text-base">→</span>
     <div class="card" style="background:var(--teal);color:#fff;padding:.5rem .8rem">점수 보기</div><span class="arrow text-base">→</span>
     <div class="card" style="background:var(--slate);color:#fff;padding:.5rem .8rem">확률 고치기</div>
   </div>
-  <p class="mt-4">좋았던 행동은 더 자주, 나빴던 행동은 덜 자주.<br/><b>단, 한 번에 너무 크게 바꾸지 않게 제한</b>해서 학습이 안정적이에요</p>
+  <p class="mt-4">좋았던 행동은 더 자주, 나빴던 행동은 덜 자주.<br/><b>단, 한 번에 너무 크게 바꾸지 않게 제한</b>해서 학습이 안정적</p>
 </div>
 </div>
 <div class="pick"><span class="pick-tag">선택 이유</span><span>둘 수 없는 행동이 매 순간 바뀌는 우리 문제에서, 그런 행동을 확률 0으로 가려 <b>헛된 시도 없이 빠르고 안정적으로</b> 배울 수 있어서</span></div>
@@ -249,13 +249,13 @@ layout: center
 
 # 보상
 
-<RLPentagon focus="reward" role="한 수를 둘 때마다 시뮬레이터가 주는 점수 → AI는 이 점수의 합이 커지는 쪽으로 행동 확률을 고쳐요">
+<RLPentagon focus="reward" role="한 수를 둘 때마다 시뮬레이터가 주는 점수 → AI는 이 점수의 합이 커지는 쪽으로 행동 확률을 고친다">
 <div class="grid grid-cols-[1.15fr_1fr] gap-6 items-start">
 <div class="flex flex-col gap-3">
   <div class="formula">보상 = <span class="k-blue">M(옮기기 전) − M(옮긴 후)</span> <span class="muted">− 0.1</span></div>
   <div class="card soft">
     <h3>M = 예상 오배치</h3>
-    <p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수 → <b>한 수마다 새 컨테이너까지 생각한 점수</b>를 바로 받아요</p>
+    <p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수 → <b>한 수마다 새 컨테이너까지 생각한 점수</b>를 바로 받는다</p>
   </div>
 </div>
 <div class="flex flex-col gap-2">
@@ -264,7 +264,7 @@ layout: center
   <div class="ex"><span>멈추기</span><b>0</b></div>
 </div>
 </div>
-<div class="card soft gamma"><p><b>γ = 1로 정한 이유</b> · 한 판은 반드시 끝나므로 할인 없이 더해야 보상의 합이 우리가 원하는 최종 점수와 같아지고, 학습 곡선이 심하게 흔들리면 γ = 0.999와 보상식 조정을 고려해요</p></div>
+<div class="card soft gamma"><p><b>γ = 1로 정한 이유</b> · 한 판은 반드시 끝나므로 할인 없이 더해야 보상의 합이 우리가 원하는 최종 점수와 같아짐. 학습 곡선이 심하게 흔들리면 γ = 0.999와 보상식 조정 고려</p></div>
 </RLPentagon>
 
 <!--
@@ -276,7 +276,7 @@ layout: center
 
 # 패널티
 
-<RLPentagon focus="penalty" role="보상에서 빼는 값 → 쓸데없이 옮기거나 끝없이 옮기지 않도록 학습에 브레이크를 걸어요">
+<RLPentagon focus="penalty" role="보상에서 빼는 값 → 쓸데없이 옮기거나 끝없이 옮기지 않도록 학습에 브레이크를 건다">
 <div class="grid grid-cols-3 gap-5">
   <div class="pen">
     <div class="pen-num k-orange">−0.1</div>
@@ -298,7 +298,7 @@ layout: center
   </div>
 </div>
 <div class="card soft mt-4"><p><b>0.1로 정한 이유</b> · 오배치 1개의 가치(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p></div>
-<div class="card soft mt-3"><p><b>× 3으로 정한 이유</b> · 끝없이 옮기는 것만 끊는 넉넉한 크기로 두고, 로그에 상한 도달 비율을 기록해 학습 후에도 자주 닿으면 상한이 모자라거나 멈춤을 못 배운 것으로 판단해요</p></div>
+<div class="card soft mt-3"><p><b>× 3으로 정한 이유</b> · 끝없이 옮기는 것만 끊는 넉넉한 크기. 로그에 상한 도달 비율을 기록해, 학습 후에도 자주 닿으면 상한 부족 또는 멈춤 학습 실패로 판단</p></div>
 </RLPentagon>
 
 <!--
@@ -310,7 +310,7 @@ layout: center
 
 # 행동 마스크
 
-<RLPentagon focus="action" role="매 순간 시뮬레이터가 둘 수 있는 행동 목록을 알려 줌 → AI는 그 안에서만 골라 헛된 시도 없이 배워요">
+<RLPentagon focus="action" role="매 순간 시뮬레이터가 둘 수 있는 행동 목록을 알려 줌 → AI는 그 안에서만 골라 헛된 시도 없이 배운다">
 <div class="grid grid-cols-[1.2fr_1fr] gap-6 items-start">
 <div class="mask-grid">
   <div class="mask"><span class="x">✕</span><div><b>빈 줄에서 꺼내기</b><small>꺼낼 컨테이너가 없음</small></div></div>
@@ -322,7 +322,7 @@ layout: center
 </div>
 <div class="flex flex-col gap-4">
   <div class="card soft"><h3>어떻게?</h3><p>매 순간 6가지 규칙으로 가능한 행동만 표시 → 나머지는 <b>고를 확률 0</b></p></div>
-  <div class="card soft"><h3>효과</h3><p>둘 수 없는 행동을 시도하며 버리는 연습이 없어서 <b>더 빨리, 안정적으로</b> 배워요</p></div>
+  <div class="card soft"><h3>효과</h3><p>둘 수 없는 행동을 시도하며 버리는 연습이 없어서 <b>더 빨리, 안정적으로</b> 배운다</p></div>
   <div class="card soft"><h3>멈추기는?</h3><p>언제나 가능 (가리지 않음)</p></div>
 </div>
 </div>
@@ -342,7 +342,7 @@ layout: center
 
 # 데이터 생성
 
-<p class="lead"><span class="pick-tag">이유</span>다양한 상황을 고려하기 위해서. 하나하나 무작위로만 만들면 늘 '평범한' 야드만 나와서, <b>야드의 성격부터 골라 만드는 상황형</b>을 더해 극단적인 상황까지 골고루 연습하게 했어요.</p>
+<p class="lead"><span class="pick-tag">이유</span>다양한 상황을 고려하기 위해서. 하나하나 무작위로만 만들면 늘 '평범한' 야드만 나와서, <b>야드의 성격부터 골라 만드는 상황형</b>을 더해 극단적인 상황까지 골고루 연습하게 했다.</p>
 
 <DataTree />
 
