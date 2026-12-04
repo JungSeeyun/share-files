@@ -82,3 +82,51 @@
 
 .arrow { color: var(--gray); font-size: 1.6rem; font-weight: 700; }
 .footer-tag { position: absolute; left: 2.6rem; bottom: 0.9rem; font-size: 0.7rem; color: var(--gray); }
+
+/* ---------- 2026-12-05 다듬기: 카드·본문 크기 ---------- */
+.card { border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
+.card.navy, .card.orange, .card.teal, .card.blue { border-color: transparent; }
+.card.soft { background: #f8fafc; }
+.card p { font-size: .84rem; line-height: 1.55; }
+.card li { font-size: .84rem; }
+.card h3 { font-size: .98rem; }
+
+/* 왜 MaskablePPO: 특징 → 효과 → 필요한 이유 */
+.why-head, .why-row { display: grid; grid-template-columns: 1.05fr 28px 1.15fr 1fr; gap: 12px; align-items: stretch; }
+.why-head { font-size: .72rem; font-weight: 700; color: var(--gray); letter-spacing: .02em; margin-bottom: 6px; }
+.why-row { margin-bottom: 12px; }
+.why-cause, .why-effect, .why-need { border-radius: 12px; padding: .7rem .9rem; font-size: .86rem; line-height: 1.45; }
+.why-cause { background: var(--navy); color: #fff; display: flex; gap: .7rem; align-items: center; }
+.why-cause small { display: block; color: #9fb0c4; font-size: .72rem; margin-top: 2px; }
+.why-effect { background: var(--blue-tint); color: var(--navy); }
+.why-effect b { color: var(--blue); }
+.why-effect small { display: block; color: var(--slate); font-size: .74rem; margin-top: 3px; }
+.why-need { background: #fff; border: 1px dashed #cbd5e1; color: var(--slate); font-size: .78rem; display: flex; align-items: center; }
+.why-arrow { display: flex; align-items: center; justify-content: center; color: var(--blue); font-weight: 800; font-size: 1.3rem; }
+.why-bonus { display: flex; gap: .7rem; align-items: center; background: var(--teal-tint); border-radius: 12px; padding: .6rem .9rem; font-size: .8rem; color: var(--navy); }
+
+/* 강화학습 구성 표 */
+.rl-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.rl-table th { background: var(--navy); color: #fff; text-align: left; padding: .45rem .8rem; font-weight: 700; }
+.rl-table td { padding: .42rem .8rem; border-bottom: 1px solid #e2e8f0; color: var(--slate); }
+.rl-table td:first-child { color: var(--navy); width: 7.5rem; }
+.rl-table tr.hl td { background: #fff7ed; }
+.rl-table tr.hl td:first-child { color: var(--orange); box-shadow: inset 3px 0 0 var(--orange); }
+
+/* 보상 */
+.formula { font-size: 1.35rem; font-weight: 800; color: var(--navy); background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: .8rem 1.1rem; }
+.ex { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: .65rem 1rem; font-size: .86rem; color: var(--slate); }
+.ex b { font-size: 1.35rem; }
+
+/* 패널티 */
+.pen { background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15, 23, 42, .05); border-radius: 16px; padding: 1rem 1.1rem; }
+.pen-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.pen-title { font-weight: 700; margin: .5rem 0 .4rem; color: var(--navy); }
+.pen p { font-size: .8rem; color: var(--slate); line-height: 1.5; margin: 0; }
+.pen .pen-note { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed #e2e8f0; color: var(--gray); font-size: .74rem; }
+
+/* 행동 마스크 */
+.mask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mask { display: flex; gap: .7rem; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: .65rem .8rem; font-size: .86rem; }
+.mask small { display: block; color: var(--gray); font-size: .72rem; margin-top: 2px; }
+.mask .x { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 999px; background: #fdecec; color: var(--red); display: flex; align-items: center; justify-content: center; font-weight: 800; }

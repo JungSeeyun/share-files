@@ -42,7 +42,7 @@ class: dark-bg
   <div class="card"><span class="num">2</span><h3 class="mt-3">주제 정의</h3><p class="muted">무엇을 풀겠다</p></div>
   <div class="card"><span class="num">3</span><h3 class="mt-3">왜 강화학습</h3><p class="muted">시뮬레이션으로 보면</p></div>
   <div class="card"><span class="num">4</span><h3 class="mt-3">학습 방법</h3><p class="muted">MaskablePPO</p></div>
-  <div class="card"><span class="num">5</span><h3 class="mt-3">모델 구성</h3><p class="muted">AI가 하는 게임</p></div>
+  <div class="card"><span class="num">5</span><h3 class="mt-3">모델 구성</h3><p class="muted">강화학습 구성</p></div>
   <div class="card"><span class="num">6</span><h3 class="mt-3">시뮬 구성</h3><p class="muted">연습 문제 데이터</p></div>
   <div class="card navy"><span class="num teal">→</span><h3 class="mt-3">학습 시작 ~ 결과</h3><p style="color:#cadce8">빔 + IL + PPO</p></div>
 </div>
@@ -199,29 +199,37 @@ PPO는 상황을 보고 각 수를 고를 확률을 직접 배우는 방법입�
 
 # 왜 MaskablePPO를 골랐나
 
-<div class="grid grid-cols-[1.3fr_1fr] gap-6">
-<div class="flex flex-col gap-4">
-  <div class="flex gap-3"><span class="num">1</span><div><b>'정해진 선택지 중 하나 고르기'에 잘 맞아요</b><p class="k-slate text-sm">우리 문제는 매 순간 옮기기 90가지 + 멈추기 중 하나를 고르는 문제</p></div></div>
-  <div class="flex gap-3"><span class="num">2</span><div><b>둘 수 있는 수가 매 순간 바뀌는데, 가리기 기능이 이미 있어요</b><p class="k-slate text-sm">공개 라이브러리의 MaskablePPO를 그대로 써서, 반칙 수에 헛수고하지 않고 빨리 배움</p></div></div>
-  <div class="flex gap-3"><span class="num">3</span><div><b>안정적이고 가장 널리 검증됐어요</b><p class="k-slate text-sm">조금씩 고쳐서 학습이 잘 무너지지 않고, 기본 설정으로도 잘 동작</p></div></div>
-  <div class="flex gap-3"><span class="num teal">+</span><div><b>덤: 나중에 '모범 답안 따라 하기'와 이어 붙일 수 있어요</b><p class="k-slate text-sm">수 고르는 부분 + 점수 예상하는 부분이 함께 있는 구조 → 석현 파트로 연결</p></div></div>
-</div>
-<div class="card">
-  <h3>다른 후보는?</h3>
-  <table class="mt-2">
-    <thead><tr><th>방법</th><th>이번 문제에서</th></tr></thead>
-    <tbody>
-      <tr><td>DQN 계열</td><td>가리기 기능이 공개 구현에 없고, 선택지가 많으면 불안정</td></tr>
-      <tr><td>A2C</td><td>PPO의 앞 버전, 덜 안정적</td></tr>
-      <tr><td>SAC · DDPG</td><td>주로 '얼마나 세게' 같은 연속값 조종용</td></tr>
-    </tbody>
-  </table>
-</div>
+<div class="why-head"><span>MaskablePPO의 특징</span><span></span><span>그래서 생기는 효과</span><span>우리 문제에 필요한 이유</span></div>
+
+<div class="why-row">
+  <div class="why-cause"><span class="num">1</span><div><b>둘 수 없는 행동은 확률 0으로 가린다</b><small>행동 마스킹</small></div></div>
+  <div class="why-arrow">→</div>
+  <div class="why-effect"><b>헛된 연습이 사라져 빨리 배운다</b><small>반칙 수를 시도하고 벌점 받는 과정 없이, 가능한 수 안에서만 연습</small></div>
+  <div class="why-need"><span>빈 줄 · 꽉 찬 줄 · 방금 놓은 줄처럼 <b>둘 수 없는 수가 매 순간 바뀐다</b></span></div>
 </div>
 
+<div class="why-row">
+  <div class="why-cause"><span class="num">2</span><div><b>선택지마다 고를 확률을 직접 배운다</b><small>정책을 바로 학습</small></div></div>
+  <div class="why-arrow">→</div>
+  <div class="why-effect"><b>'무엇을 고를까' 문제를 그대로 푼다</b><small>점수표를 따로 만들지 않고, 각 행동의 확률을 곧바로 조절</small></div>
+  <div class="why-need"><span>매 순간 <b>101가지 행동 중 하나를 고르는</b> 문제다</span></div>
+</div>
+
+<div class="why-row">
+  <div class="why-cause"><span class="num">3</span><div><b>한 번에 바뀌는 양을 제한한다</b><small>확률 변화 최대 ±20%</small></div></div>
+  <div class="why-arrow">→</div>
+  <div class="why-effect"><b>학습이 무너지지 않고 꾸준히 좋아진다</b><small>한 번의 운 좋은·나쁜 판에 크게 휘둘리지 않음</small></div>
+  <div class="why-need"><span>문제마다 점수 차이가 커서 <b>한 판 결과로 크게 바꾸면 위험</b>하다</span></div>
+</div>
+
+<div class="why-bonus"><span class="num teal">+</span><div><b>행동 고르는 부분 + 점수 예상하는 부분을 함께 배운다</b> → 모범 답안 따라 하기(IL)로 미리 배운 것을 그대로 이어받을 수 있다 <span class="muted">(석현 파트로 연결)</span></div></div>
+
 <!--
-MaskablePPO를 고른 이유는 세 가지입니다. 첫째, 저희 문제는 매 순간 정해진 선택지 중 하나를 고르는 문제라 PPO와 잘 맞습니다. 둘째, 둘 수 있는 수가 매 순간 바뀌는데, 가리기 기능이 들어간 MaskablePPO가 공개돼 있어서 그대로 쓸 수 있었습니다. 셋째, 조금씩 고치기 때문에 안정적이고 가장 널리 검증된 방법입니다. 덤으로, 수를 고르는 부분과 점수를 예상하는 부분이 함께 있는 구조라서 나중에 석현이 설명할 '모범 답안 따라 하기'와 이어 붙일 수 있었습니다.
-다른 후보로 DQN 계열은 가리기 기능이 공개 구현에 없고 선택지가 많으면 불안정하고, A2C는 PPO의 앞 버전으로 덜 안정적이며, SAC나 DDPG는 연속값을 조종하는 문제용이라 맞지 않았습니다.
+MaskablePPO를 고른 이유를 특징, 효과, 그리고 저희 문제에 필요한 이유 순서로 말씀드리겠습니다.
+첫째, MaskablePPO는 둘 수 없는 행동을 확률 0으로 가립니다. 그래서 반칙 수를 시도하고 벌점을 받는 헛된 연습 없이 가능한 수 안에서만 연습해 빨리 배웁니다. 저희 문제는 빈 줄, 꽉 찬 줄, 방금 놓은 줄처럼 둘 수 없는 수가 매 순간 바뀌기 때문에 꼭 필요했습니다.
+둘째, 선택지마다 고를 확률을 직접 배웁니다. 그래서 '무엇을 고를까' 하는 문제를 그대로 풀 수 있고, 저희 문제가 바로 매 순간 101가지 중 하나를 고르는 문제입니다.
+셋째, 한 번에 바뀌는 양을 제한합니다. 그래서 한 판의 운에 휘둘리지 않고 꾸준히 좋아집니다. 저희 문제는 문제마다 점수 차이가 커서 한 판 결과로 크게 바꾸면 위험합니다.
+덤으로, 행동을 고르는 부분과 점수를 예상하는 부분을 함께 배우기 때문에, 석현이 설명할 모범 답안 따라 하기로 미리 배운 것을 그대로 이어받을 수 있었습니다.
 -->
 
 ---
@@ -230,130 +238,116 @@ class: text-center
 ---
 
 <div class="muted text-sm font-bold">5 · 모델 구성</div>
-<div class="text-4xl font-extrabold mt-3">문제를 AI가 하는 '게임'으로</div>
+<div class="text-4xl font-extrabold mt-3">강화학습 구성</div>
 
 ---
 
-# 모델 구성 ① 플레이어와 할 수 있는 것
+# 모델 구성 ① 강화학습 구성 한눈에
 
-<div class="grid grid-cols-2 gap-5">
+<table class="rl-table">
+  <thead><tr><th>구성 요소</th><th>우리 문제에서</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><b>에이전트</b></td><td>크레인 (AI)</td><td>지금 상태를 보고 다음 행동을 고르는 주체</td></tr>
+    <tr><td><b>환경</b></td><td>야드 시뮬레이터 (줄 10개 × 최대 6층)</td><td>행동 결과를 계산. 멈추면 새 컨테이너를 자동 규칙으로 쌓음</td></tr>
+    <tr><td><b>상태</b></td><td>야드 모습 · 들어올 컨테이너 · 줄별 요약 · 방금 놓은 줄 · 남은 이동</td><td>모두 0~1 숫자로 맞춰 한 줄로 (147개)</td></tr>
+    <tr><td><b>행동</b></td><td>옮기기 90 + 쌓기 10 + 멈추기 1 = 101가지</td><td>쌓기는 자동 규칙이 하므로 항상 가림</td></tr>
+    <tr class="hl"><td><b>보상</b></td><td>오배치(잘못 쌓인 컨테이너)를 줄인 만큼 + 점수</td><td>② 에서 자세히</td></tr>
+    <tr class="hl"><td><b>패널티</b></td><td>옮길 때마다 −0.1, 오배치가 늘면 −</td><td>③ 에서 자세히</td></tr>
+    <tr class="hl"><td><b>행동 마스크</b></td><td>둘 수 없는 행동 6가지를 가림</td><td>④ 에서 자세히</td></tr>
+    <tr><td><b>할인율 γ</b></td><td>1 (할인 없음)</td><td>점수를 다 더하면 최종 목표와 정확히 같아짐</td></tr>
+    <tr><td><b>에피소드</b></td><td>문제 하나</td><td>멈추기 또는 이동 상한(처음 컨테이너 수 × 3)에서 끝</td></tr>
+  </tbody>
+</table>
+
+<!--
+모델 구성은 강화학습의 구성 요소로 정리했습니다. 에이전트는 크레인, 즉 AI이고, 환경은 줄 10개 최대 6층인 야드 시뮬레이터입니다. 환경은 행동의 결과를 계산하고, 에이전트가 멈추면 새 컨테이너를 자동 규칙으로 쌓습니다. 상태는 야드 모습, 들어올 컨테이너, 줄별 요약, 방금 놓은 줄, 남은 이동 기회이고 모두 0에서 1 사이 숫자로 맞춰 넣습니다. 행동은 옮기기 90가지, 쌓기 10가지, 멈추기 1가지로 101가지입니다.
+이 중 가장 중요한 보상, 패널티, 행동 마스크를 다음 장부터 자세히 설명드리겠습니다. 할인율은 1로 두어서 점수를 다 더하면 최종 목표와 정확히 같아지게 했고, 문제 하나가 한 에피소드입니다.
+-->
+
+---
+
+# 모델 구성 ② 보상: 오배치를 줄인 만큼
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-6 items-start">
 <div class="flex flex-col gap-4">
-  <div class="card"><div class="flex items-center gap-3 mb-1"><span class="num">P</span><h3 class="m-0">플레이어 = 크레인 (AI)</h3></div><p>야드를 보고, 한 번에 컨테이너 하나를 옮길지 멈출지 정해요. 한 판 = 문제 하나 (줄 10개 × 최대 6층)</p></div>
-  <div class="card">
-    <h3>할 수 있는 것 (모두 101가지)</h3>
-    <table>
-      <thead><tr><th>종류</th><th>내용</th><th>개수</th></tr></thead>
-      <tbody>
-        <tr><td><b>옮기기</b></td><td>i줄 맨 위 → j줄 맨 위 (i ≠ j)</td><td>10 × 9 = 90</td></tr>
-        <tr><td><b>쌓기</b></td><td>새 컨테이너를 j줄에 (자동 규칙이 대신 → 항상 가림)</td><td>10</td></tr>
-        <tr><td><b>멈추기</b></td><td>정리 끝 → 새 컨테이너가 쌓이고 판 끝</td><td>1</td></tr>
-      </tbody>
-    </table>
+  <div class="formula">보상 = <span class="k-blue">M(옮기기 전) − M(옮긴 후)</span> <span class="muted">− 0.1</span></div>
+  <div class="card soft">
+    <h3>M = 예상 오배치</h3>
+    <p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수</p>
+    <p class="mt-2"><b>→ 한 수마다 새 컨테이너까지 생각한 점수</b>를 바로 받아요</p>
+  </div>
+  <div class="card soft">
+    <h3>γ = 1 이라서</h3>
+    <p>한 판의 보상을 다 더하면 = (처음 M − 최종 M) − 0.1 × 옮긴 횟수<br/>= 우리가 원하는 최종 점수와 정확히 같아요</p>
   </div>
 </div>
-<div class="card">
-  <h3 class="k-red">반칙 수 가리기 (마스크)</h3>
-  <p class="mb-2">매 순간 아래 수는 고를 확률 0</p>
-  <ul>
-    <li>빈 줄에서 꺼내기</li>
-    <li>6층까지 꽉 찬 줄에 놓기</li>
-    <li>같은 줄로 옮기기</li>
-    <li>방금 놓은 컨테이너를 바로 다시 들기 (왔다 갔다 방지)</li>
-    <li>새 컨테이너 쌓기 (자동 규칙이 담당)</li>
-  </ul>
-  <p class="mt-3">멈추기는 언제나 가능해요</p>
+<div class="flex flex-col gap-3">
+  <div class="ex"><span>옮겼더니 M이 20 → 18</span><b class="k-green">+1.9</b></div>
+  <div class="ex"><span>옮겼더니 M이 20 → 17</span><b class="k-green">+2.9</b></div>
+  <div class="ex"><span>멈추기</span><b>0</b></div>
+  <p class="muted text-xs mt-1">오배치를 많이 줄일수록 보상이 커져요</p>
 </div>
 </div>
 
 <!--
-이제 이 문제를 AI가 하는 게임으로 바꿨습니다. 플레이어는 크레인, 즉 AI입니다. 한 판은 문제 하나이고, 야드는 줄 10개, 줄마다 최대 6층입니다.
-할 수 있는 것은 모두 101가지입니다. 한 줄의 맨 위 컨테이너를 다른 줄로 옮기는 것이 90가지, 새 컨테이너를 쌓는 것이 10가지, 멈추기 1가지입니다. 다만 새 컨테이너 쌓기는 자동 규칙이 대신 하기 때문에 항상 가려 둡니다.
-반칙 수는 매 순간 가립니다. 빈 줄에서 꺼내기, 꽉 찬 줄에 놓기, 같은 줄로 옮기기, 방금 놓은 컨테이너를 바로 다시 드는 왔다 갔다입니다. 멈추기는 언제나 고를 수 있습니다.
+보상은 오배치를 줄인 만큼 줍니다. 기준은 M, 예상 오배치입니다. 지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 생길 오배치 수입니다. 그래서 한 수마다 새 컨테이너까지 생각한 점수를 바로 받습니다. M이 20에서 18로 줄면 1.9점, 17로 줄면 2.9점, 멈추면 0점입니다.
+할인율이 1이라서 한 판의 보상을 다 더하면 처음 M에서 최종 M을 빼고 0.1 곱하기 옮긴 횟수를 뺀 값, 즉 우리가 원하는 최종 점수와 정확히 같아집니다.
 -->
 
 ---
 
-# 모델 구성 ② AI가 보는 것
+# 모델 구성 ③ 패널티: 헛수고와 끝없는 이동을 막기
 
-<div class="grid grid-cols-[1.5fr_1fr] gap-6">
-<div>
-
-| 보는 것 | 숫자 개수 | 어떻게 |
-|---|:---:|---|
-| 야드 모습: 줄마다, 층마다 놓인 번호 | 10 × 6 = 60 | 번호 ÷ 10, 빈칸은 0 |
-| 줄이 실제로 있는지 표시 | 10 | 있으면 1 |
-| 들어올 컨테이너 목록 (도착 순서) | 최대 36 | 번호 ÷ 10, 남는 칸 0 |
-| 줄별 요약: 높이 · 가장 급한 번호 · 잘못 쌓인 수 | 10 × 3 = 30 | 각각 0~1로 |
-| 방금 컨테이너를 놓은 줄 | 10 | 그 줄만 1 |
-| 남은 이동 기회 | 1 | 남은 횟수 ÷ 상한 |
-
-</div>
-<div class="flex flex-col gap-4">
-  <div class="card blue"><h3 class="k-blue">왜 0~1로 맞추나요?</h3><p>숫자 크기를 비슷하게 맞춰야 신경망이 안정적으로 배워요. 모두 한 줄로 이어 붙여 넣어요 (기본 147개)</p></div>
-  <div class="card"><h3>최종 모델에서는</h3><p>"이 수를 두면 잘못 쌓임이 몇 개 바뀌는지" 같은 <b>미리보기 정보</b>가 더해져요 → 석현 파트</p></div>
-</div>
-</div>
-
-<!--
-AI가 보는 것은 여섯 가지입니다. 줄마다 층마다 놓인 번호로 된 야드 모습, 줄이 실제로 있는지 표시, 들어올 컨테이너 목록, 줄별 요약으로 높이와 가장 급한 번호와 잘못 쌓인 수, 방금 컨테이너를 놓은 줄, 그리고 남은 이동 기회입니다.
-숫자 크기를 비슷하게 맞춰야 신경망이 안정적으로 배우기 때문에 모두 0에서 1 사이로 맞춰서 한 줄로 이어 붙여 넣습니다. 최종 모델에는 여기에 '미리보기' 정보가 더해지는데, 이건 석현이 설명하겠습니다.
--->
-
----
-
-# 모델 구성 ③ 점수 주는 법
-
-<div class="grid grid-cols-[3fr_2fr] gap-6">
-<div>
-
-| 상황 | 이번 수의 점수 |
-|---|:---:|
-| 옮겼더니 '예상 잘못 쌓임'이 20 → 18개 | <b class="k-green">+1.9</b> (2 − 0.1) |
-| 옮겼는데 그대로 20개 | <b class="muted">−0.1</b> |
-| 옮겼더니 20 → 21개 (오히려 나빠짐) | <b class="k-red">−1.1</b> |
-| 멈추기 | <b>0</b> |
-
-</div>
-<div class="card teal"><h3 class="k-teal">'예상 잘못 쌓임'이란?</h3><p>지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 잘못 쌓일 개수예요.</p><p class="mt-3">그래서 한 수 한 수가 <b>새 컨테이너까지 생각한 점수</b>를 받아요.</p></div>
-</div>
-
-<div class="grid grid-cols-3 gap-4 mt-6">
-  <div class="card orange"><h3 class="k-orange">이동 비용 0.1</h3><p>1개 줄이는 가치(1점)보다 훨씬 작게 → 줄일 수 있으면 옮기고, 헛이동은 손해</p></div>
-  <div class="card"><h3>나중 점수 할인 없음 (γ = 1)</h3><p>매 수 점수를 다 더하면 = (처음 − 최종) − 0.1 × 옮긴 횟수 = 우리가 원하는 점수</p></div>
-  <div class="card"><h3>최대 이동 = 처음 컨테이너 수 × 3</h3><p>학습 초반 AI는 멈출 줄 몰라서 끝없이 옮김 → 판을 강제로 끝내 학습을 안정적으로</p></div>
-</div>
-
-<!--
-점수는 한 수마다 바로 줍니다. 기준은 '예상 잘못 쌓임', 즉 지금 멈추고 새 컨테이너를 자동 규칙대로 다 쌓았을 때 잘못 쌓일 개수입니다. 그래서 한 수 한 수가 새 컨테이너까지 생각한 점수를 받습니다. 20개에서 18개로 줄면 1.9점, 그대로면 −0.1, 늘면 −1.1, 멈추면 0점입니다.
-이동 비용 0.1은 1개를 줄이는 가치보다 훨씬 작게 잡았습니다. 나중 점수는 할인하지 않아서, 매 수의 점수를 다 더하면 정확히 우리가 원하는 최종 점수가 됩니다. 그리고 학습 초반 AI는 멈출 줄 모르기 때문에 최대 이동 횟수를 처음 컨테이너 수의 3배로 정해 판을 강제로 끝냅니다.
--->
-
----
-
-# 모델 구성 ④ 한 판의 흐름
-
-<div class="flex items-stretch gap-2 mt-2">
-  <div class="card flex-1"><div class="text-lg font-bold k-blue">① 시작</div><p>문제 하나를 받아요<br/>(처음 야드 + 들어올 목록)</p></div>
-  <div class="arrow self-center">→</div>
-  <div class="card flex-1"><div class="text-lg font-bold k-blue">② 한 수씩</div><p>옮기기를 고르고<br/>점수를 바로 받아요 (반복)</p></div>
-  <div class="arrow self-center">→</div>
-  <div class="card flex-1"><div class="text-lg font-bold k-blue">③ 멈춤</div><p>멈추기를 고르거나<br/>이동 상한에 닿으면</p></div>
-  <div class="arrow self-center">→</div>
-  <div class="card flex-1"><div class="text-lg font-bold k-blue">④ 마무리</div><p>새 컨테이너를 자동 규칙으로 쌓고 최종 잘못 쌓임을 세요</p></div>
-</div>
-
-<div class="card mt-6">
-  <h3>새 컨테이너 자동 쌓기 규칙 (도착 순서대로 하나씩)</h3>
-  <div class="grid grid-cols-3 gap-4 mt-2">
-    <div><span class="num teal">1</span><p class="mt-2">6층 미만인 줄만 후보</p></div>
-    <div><span class="num teal">2</span><p class="mt-2">위에 올려도 잘못 쌓이지 않는 줄이 있으면 → 그중 <b>가장 딱 맞는</b> 줄</p></div>
-    <div><span class="num teal">3</span><p class="mt-2">그런 줄이 없으면 → <b>가장 덜 손해</b> 보는 줄 (동점이면 더 높은 줄)</p></div>
+<div class="grid grid-cols-3 gap-5 mt-2">
+  <div class="pen">
+    <div class="pen-num k-orange">−0.1</div>
+    <div class="pen-title">옮길 때마다</div>
+    <p><b>왜?</b> 크레인을 움직이는 비용. 쓸데없는 이동을 줄이기 위해</p>
+    <p class="pen-note">오배치 1개를 줄이면 1 − 0.1 = +0.9로 이득, 못 줄이면 매번 손해</p>
+  </div>
+  <div class="pen">
+    <div class="pen-num k-red">−1.1</div>
+    <div class="pen-title">오배치를 늘리면</div>
+    <p><b>왜?</b> M이 늘어난 만큼 그대로 빼고, 이동 비용까지 더해서</p>
+    <p class="pen-note">예: M 20 → 21이면 −1 − 0.1 = −1.1</p>
+  </div>
+  <div class="pen">
+    <div class="pen-num k-slate">× 3</div>
+    <div class="pen-title">이동 상한 (강제 종료)</div>
+    <p><b>왜?</b> 학습 초반 AI는 멈출 줄 몰라 끝없이 옮김</p>
+    <p class="pen-note">처음 컨테이너 수 × 3번에 닿으면 판을 강제로 끝내 학습을 안정적으로</p>
   </div>
 </div>
 
+<div class="card soft mt-6"><p><b>0.1로 정한 이유</b> · 오배치 1개의 가치(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p></div>
+
 <!--
-한 판은 이렇게 흘러갑니다. 문제 하나를 받고, 한 수씩 옮기기를 고르며 점수를 바로 받습니다. 멈추기를 고르거나 이동 상한에 닿으면 정리를 끝내고, 새 컨테이너를 자동 규칙으로 쌓은 뒤 최종 잘못 쌓임을 셉니다.
-자동 규칙은 6층 미만인 줄 중에서, 위에 올려도 잘못 쌓이지 않는 줄이 있으면 그중 가장 딱 맞는 줄에, 없으면 가장 덜 손해 보는 줄에 놓습니다.
+패널티는 세 가지입니다. 첫째, 옮길 때마다 0.1을 뺍니다. 크레인을 움직이는 비용이고 쓸데없는 이동을 줄이기 위해서입니다. 오배치를 1개 줄이면 0.9 이득이지만 못 줄이면 매번 손해가 됩니다. 둘째, 오배치를 오히려 늘리면 늘어난 만큼 빼고 이동 비용까지 더해서 −1.1처럼 큰 패널티를 받습니다. 셋째, 학습 초반 AI는 멈출 줄 몰라 끝없이 옮기기 때문에 처음 컨테이너 수의 3배에 닿으면 강제로 판을 끝냅니다.
+0.1은 오배치 1개의 가치보다 훨씬 작게 잡아서, 줄일 수 있으면 옮기고 못 줄이면 멈추도록 배우게 했습니다.
+-->
+
+---
+
+# 모델 구성 ④ 행동 마스크: 둘 수 없는 행동 가리기
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-6 items-start">
+<div class="mask-grid">
+  <div class="mask"><span class="x">✕</span><div><b>빈 줄에서 꺼내기</b><small>꺼낼 컨테이너가 없음</small></div></div>
+  <div class="mask"><span class="x">✕</span><div><b>꽉 찬 줄에 놓기</b><small>6층까지 차 있음</small></div></div>
+  <div class="mask"><span class="x">✕</span><div><b>같은 줄로 옮기기</b><small>의미 없는 행동</small></div></div>
+  <div class="mask"><span class="x">✕</span><div><b>방금 놓은 것 바로 다시 들기</b><small>왔다 갔다 반복 방지</small></div></div>
+  <div class="mask"><span class="x">✕</span><div><b>새 컨테이너 쌓기</b><small>자동 규칙이 담당</small></div></div>
+  <div class="mask"><span class="x">✕</span><div><b>없는 줄 사용</b><small>줄 수가 다른 문제를 한 모델로 풀 때만</small></div></div>
+</div>
+<div class="flex flex-col gap-4">
+  <div class="card soft"><h3>어떻게?</h3><p>매 순간 6가지 규칙으로 가능한 행동만 표시 → 나머지는 <b>고를 확률 0</b></p></div>
+  <div class="card soft"><h3>효과</h3><p>반칙 수를 시도하며 버리는 연습이 없어서 <b>더 빨리, 안정적으로</b> 배워요</p></div>
+  <div class="card soft"><h3>멈추기는?</h3><p>언제나 가능 (가리지 않음)</p></div>
+</div>
+</div>
+
+<!--
+행동 마스크는 매 순간 둘 수 없는 행동을 가리는 규칙입니다. 빈 줄에서 꺼내기, 꽉 찬 줄에 놓기, 같은 줄로 옮기기, 방금 놓은 컨테이너를 바로 다시 들기, 새 컨테이너 쌓기, 그리고 없는 줄 사용, 이렇게 여섯 가지입니다. 매 순간 이 규칙으로 가능한 행동만 표시하고 나머지는 고를 확률을 0으로 만듭니다. 그래서 반칙 수를 시도하며 버리는 연습 없이 더 빨리, 안정적으로 배웁니다. 멈추기는 언제나 가능합니다.
 -->
 
 ---
@@ -434,19 +428,19 @@ class: dark-bg
 # 환경과 연습 문제 준비 완료
 
 <div class="grid grid-cols-3 gap-4 mt-6">
-  <div class="card" style="background:#243247;border:2px solid var(--blue)"><div class="font-bold text-lg k-blue">게임 규칙</div><p style="color:#cadce8">옮기기 90 + 멈추기, 반칙 가리기, 한 수마다 점수</p></div>
+  <div class="card" style="background:#243247;border:2px solid var(--blue)"><div class="font-bold text-lg k-blue">강화학습 구성</div><p style="color:#cadce8">에이전트·환경·상태·행동, 보상·패널티·행동 마스크</p></div>
   <div class="card" style="background:#243247;border:2px solid var(--teal)"><div class="font-bold text-lg k-teal">연습 문제</div><p style="color:#cadce8">무작위형 + 상황형 1,350가지, 매 판 새 문제</p></div>
   <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">학습 방법</div><p style="color:#cadce8">MaskablePPO</p></div>
 </div>
 <p class="mt-10 text-2xl font-bold k-amber">이어서 석현: 이 환경에서 학습 시작 → 결과와 한계</p>
 
 <!--
-정리하면, AI가 할 게임 규칙과 연습 문제, 그리고 학습 방법인 MaskablePPO까지 준비했습니다. 이 환경에서 실제로 학습을 어떻게 했고 어떤 결과가 나왔는지는 석현이 이어서 발표하겠습니다.
+정리하면, 강화학습 구성과 연습 문제, 그리고 학습 방법인 MaskablePPO까지 준비했습니다. 이 환경에서 실제로 학습을 어떻게 했고 어떤 결과가 나왔는지는 석현이 이어서 발표하겠습니다.
 -->
 
 ---
 
-# 부록 ① 질문 대비: 게임 세부 설정
+# 부록 ① 질문 대비: 강화학습 세부 설정
 
 | 항목 | 설정 | 이유 |
 |---|---|---|
