@@ -96,6 +96,8 @@ layout: center
 
 # 주제
 
+<div class="variant">안 A · 기존 연구와 비교</div>
+
 <div class="grid grid-cols-[1fr_auto_1.15fr] gap-5 items-center">
 <div class="flex flex-col gap-3">
   <div class="font-bold muted text-sm">기존 연구는</div>
@@ -115,6 +117,54 @@ layout: center
 <!--
 기존 연구를 보면, 꺼낼 때 다시 쌓거나 미리 정리하는 연구는 지금 있는 컨테이너만 보고 앞으로 들어올 컨테이너는 고려하지 않습니다. 새 컨테이너 자리를 정하는 연구는 이미 있는 컨테이너를 옮기지 않습니다. 또 '완벽한 정리'나 '최소 이동' 하나만 목표로 해서 둘 사이의 손익은 따지지 않습니다.
 그래서 저희 주제는, 새로 들어올 컨테이너까지 고려해서 옮기는 횟수를 아끼며 야드를 미리 정리하는 문제를 강화학습으로 푸는 것입니다. 점수는 줄인 오배치 개수에서 0.1 곱하기 옮긴 횟수를 뺍니다.
+-->
+
+---
+
+# 주제
+
+<div class="variant">안 B · 주제만</div>
+
+<div class="topic-main">
+  <div class="topic-kicker">우리가 풀려는 문제</div>
+  <div class="topic-text">새로 들어올 컨테이너까지 고려해서, <b>옮기는 횟수를 아끼며</b><br/>야드를 미리 정리하는 문제를 <span class="k-amber">강화학습으로 풀겠다</span></div>
+</div>
+
+<div class="topic-flow">
+  <div class="tf-box">
+    <div class="tf-label">주어지는 것</div>
+    <b>지금 야드 모습</b>
+    <small>줄 10개 × 최대 6층, 컨테이너마다 나가는 순서 번호</small>
+    <b class="mt-2">들어올 컨테이너 목록</b>
+    <small>번호와 도착 순서를 미리 앎</small>
+  </div>
+  <div class="tf-arrow">→</div>
+  <div class="tf-box ai">
+    <div class="tf-label">AI가 정하는 것</div>
+    <b>무엇을 · 어디로 · 몇 번 옮길지</b>
+    <small>새 컨테이너가 들어오기 전에 미리</small>
+    <b class="mt-2">언제 멈출지</b>
+    <small>더 옮겨도 이득이 없으면 멈춤</small>
+  </div>
+  <div class="tf-arrow">→</div>
+  <div class="tf-box goal">
+    <div class="tf-label">목표</div>
+    <b>새 컨테이너까지 다 쌓았을 때 오배치는 적게</b>
+    <b class="mt-2">옮기는 횟수도 적게</b>
+    <div class="tf-score">점수 = 줄인 오배치 − 0.1 × 옮긴 횟수</div>
+  </div>
+</div>
+
+<div class="topic-keys">
+  <span><i class="k1">1</i>새 컨테이너까지 고려</span>
+  <span><i class="k2">2</i>정리 효과와 이동 비용을 함께</span>
+  <span><i class="k3">3</i>정답 없이 스스로 배우는 강화학습</span>
+</div>
+
+<!--
+저희가 풀려는 문제는 한 문장으로, 새로 들어올 컨테이너까지 고려해서 옮기는 횟수를 아끼며 야드를 미리 정리하는 문제를 강화학습으로 푸는 것입니다.
+주어지는 것은 지금 야드의 모습과, 번호와 도착 순서를 미리 아는 들어올 컨테이너 목록입니다. AI는 새 컨테이너가 들어오기 전에 무엇을 어디로 몇 번 옮길지, 그리고 언제 멈출지를 정합니다. 목표는 새 컨테이너까지 다 쌓았을 때 오배치를 적게, 옮기는 횟수도 적게 하는 것이고, 점수는 줄인 오배치에서 0.1 곱하기 옮긴 횟수를 뺀 값입니다.
+핵심은 세 가지입니다. 새 컨테이너까지 고려하고, 정리 효과와 이동 비용을 함께 따지며, 정답 없이 스스로 배우는 강화학습으로 푼다는 점입니다.
 -->
 
 ---
