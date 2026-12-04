@@ -1,6 +1,6 @@
 <!--
   연습 문제(데이터) 만드는 방식 — 노드 도식
-  문제 생성기 → 무작위형 / 상황형 → 연습 · 모의고사 · 시험
+  문제 생성기 → 무작위형 / 시나리오형 → 연습 · 모의고사 · 시험
   노드는 왼쪽부터 차례로 나타남 (CSS 애니메이션)
 -->
 <script setup>
@@ -64,10 +64,10 @@ const box = (n) => ({ left: n.x + 'px', top: n.y + 'px', width: n.w + 'px', heig
 
     <div class="dt-node root" :style="{ ...box(N.root), animationDelay: '0s' }"><b>문제 생성기</b><small>줄 10개 × 6층<br>다 쌓으면 80%</small></div>
     <div class="dt-node rand" :style="{ ...box(N.rand), animationDelay: '.3s' }"><b>무작위형</b><small>하나하나 무작위</small></div>
-    <div class="dt-node scen" :style="{ ...box(N.scen), animationDelay: '.3s' }"><b>상황형</b><small>야드 성격부터 고르기</small></div>
+    <div class="dt-node scen" :style="{ ...box(N.scen), animationDelay: '.3s' }"><b>시나리오형</b><small>여러 시나리오를 조합</small></div>
     <div class="dt-node leaf" :style="{ ...box(N.randLeaf), animationDelay: '.65s' }"><b>컨테이너마다 번호 · 자리를 무작위로</b><small>평균이 늘 비슷 → '평범한' 야드 위주 (비교 기준)</small></div>
     <div v-for="(c, k) in CHIPS" :key="k" class="dt-chip" :style="{ ...box(chipPos(k)), animationDelay: (.65 + k * .05) + 's' }">{{ c[0] }}<i>{{ c[1] }}</i></div>
-    <div class="dt-node scenout" :style="{ ...box(N.scenOut), animationDelay: '.95s' }"><b>1,350가지</b><small>상황 조합<br>10%는 시험 전용</small></div>
+    <div class="dt-node scenout" :style="{ ...box(N.scenOut), animationDelay: '.95s' }"><b>1,350가지</b><small>시나리오 조합<br>10%는 시험 전용</small></div>
     <div class="dt-node out" :style="{ ...box(N.out1), animationDelay: '1.15s' }"><b>연습</b><small>매 판 새 문제</small></div>
     <div class="dt-node out" :style="{ ...box(N.out2), animationDelay: '1.2s' }"><b>모의고사</b><small>100 + 100</small></div>
     <div class="dt-node out" :style="{ ...box(N.out3), animationDelay: '1.25s' }"><b>시험</b><small>1,000 + 6,750</small></div>

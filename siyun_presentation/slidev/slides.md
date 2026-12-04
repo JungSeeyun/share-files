@@ -364,14 +364,14 @@ layout: center
 
 # 데이터 생성
 
-<p class="lead"><span class="pick-tag">이유</span>무작위로만 만들면 주사위 평균처럼 늘 '평범한' 야드만 나옴 → <b>야드의 성격부터 골라 만드는 상황형</b>을 더해 평범한 상황부터 극단적인 상황까지 골고루 연습</p>
+<p class="lead"><span class="pick-tag">이유</span>무작위로만 만들면 주사위 평균처럼 늘 '평범한' 야드만 나옴 → <b>여러 시나리오를 조합하는 시나리오형</b>을 더해 평범한 상황부터 극단적인 상황까지 골고루 연습</p>
 
 <DataTree />
 
 <!--
 **연습 문제는 평범한 상황부터 극단적인 상황까지 골고루 나오도록 직접 만들었습니다.**
 
-모두 무작위로 만들면, 주사위를 많이 던질수록 평균이 비슷해지듯 비슷한 야드만 나옵니다. 그래서 쌓인 모양, 도착 순서 같은 **야드의 성격 여섯 가지를 먼저 고르고** 만드는 방식을 더했습니다. 조합은 1,350가지이고, 그중 10%는 **시험용으로 따로** 두었습니다.
+모두 무작위로 만들면, 주사위를 많이 던질수록 평균이 비슷해지듯 비슷한 야드만 나옵니다. 그래서 쌓인 모양, 도착 순서 같은 **여러 시나리오를 조합해** 만드는 시나리오형을 더했습니다. 조합은 1,350가지이고, 그중 10%는 **시험용으로 따로** 두었습니다.
 -->
 
 ---
@@ -383,7 +383,7 @@ class: dark-bg
 <div class="grid grid-cols-3 gap-4 mt-6">
   <div class="card" style="background:#243247;border:2px solid var(--blue)"><div class="font-bold text-lg k-blue">강화학습 구성</div><p style="color:#cadce8">에이전트 · 환경 · 상태 · 행동 · 보상</p></div>
   <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">배울 기준</div><p style="color:#cadce8">보상 · 패널티 · 행동 마스크 (MaskablePPO)</p></div>
-  <div class="card" style="background:#243247;border:2px solid var(--teal)"><div class="font-bold text-lg k-teal">연습 문제</div><p style="color:#cadce8">무작위형 + 상황형 1,350가지</p></div>
+  <div class="card" style="background:#243247;border:2px solid var(--teal)"><div class="font-bold text-lg k-teal">연습 문제</div><p style="color:#cadce8">무작위형 + 시나리오형 1,350가지</p></div>
 </div>
 <p class="mt-10 text-2xl font-bold k-amber">다음 · 04 학습</p>
 
