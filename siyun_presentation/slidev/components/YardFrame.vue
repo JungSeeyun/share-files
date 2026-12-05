@@ -51,7 +51,7 @@ const topAt = (s) => props.top.find(t => t.col === s)
 
 <style scoped>
 .yf { display: inline-flex; flex-direction: column; }
-.yf-cols { display: flex; gap: 6px; border-bottom: 2px solid var(--gray); padding: 0 6px; }
+.yf-cols { display: flex; gap: 6px; border-bottom: 2px solid #cbd5e1; padding: 0 6px; }
 .yf-col { width: 38px; display: flex; flex-direction: column; }
 .yf-top { height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 .yf-stack { display: flex; flex-direction: column-reverse; }
@@ -62,8 +62,8 @@ const topAt = (s) => props.top.find(t => t.col === s)
 .yf-box.bad { background: var(--red); }
 .yf-box.new { background: var(--amber); color: var(--navy); margin-top: 0; }
 .yf-box.out { background: #fff; color: var(--gray); border: 2px dashed #cbd5e1; margin-top: 0; }
-.yf-box.mark { box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px var(--amber); }
-.yf-box.focus { box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px var(--navy); }
+.yf-box.mark { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #f2c56b; }
+.yf-box.focus { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #94a3b8; }
 .yf-arrow { font-size: .7rem; line-height: 1; margin-top: 1px; font-weight: 800; color: #b7791f; }
 .yf-arrow.out { color: var(--gray); }
 .yf-labels { display: flex; gap: 6px; padding: 3px 6px 0; }

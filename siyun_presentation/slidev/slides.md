@@ -62,11 +62,7 @@ layout: center
 
 # 컨테이너를 꺼낼 때
 
-<div class="prob-rules">
-  <span><i class="num-mini">#</i>번호 = 나가는 순서 (1번이 가장 먼저)</span>
-  <span><i class="num-mini">↑</i>크레인은 맨 위만 들 수 있다</span>
-  <span class="legend-in"><i style="background:var(--blue)"></i>문제없음 <i style="background:var(--red)"></i>오배치</span>
-</div>
+<p class="lead">숫자는 <b>나가는 순서</b> (1번이 가장 먼저) · 크레인은 <b>맨 위만</b> 들 수 있다 <span class="legend-in"><i style="background:var(--blue)"></i>문제없음 <i style="background:var(--red)"></i>오배치</span></p>
 
 <div class="story">
   <div class="scene">
@@ -102,10 +98,7 @@ layout: center
 
 # 새 컨테이너가 들어올 때
 
-<div class="prob-rules">
-  <span><i class="num-mini new">↓</i>들어올 컨테이너는 번호 · 순서를 미리 안다</span>
-  <span><i class="num-mini">⚙</i>새 컨테이너는 자동 규칙이 쌓는다</span>
-</div>
+<p class="lead">들어올 컨테이너는 <b>번호 · 순서를 미리</b> 안다 · 새 컨테이너는 <b>자동 규칙</b>이 쌓는다</p>
 
 <div class="story">
   <div class="scene">
