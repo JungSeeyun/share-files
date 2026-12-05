@@ -225,3 +225,57 @@
 .pen .pen-why { margin-top: .55rem; padding: .5rem .65rem; background: #f8fafc; border-radius: 10px; font-size: .74rem; color: var(--slate); }
 .pen .pen-why b { color: var(--navy); }
 .nw { white-space: nowrap; }
+
+/* ================= 뒤 (04 학습 ~ 06 해석·한계) ================= */
+.steps3 { display: flex; align-items: stretch; gap: 10px; margin-top: 1.4rem; }
+.step3 { flex: 1; background: #f8fafc; border-radius: 16px; padding: 1rem 1.1rem; display: flex; flex-direction: column; }
+.step3.hot { background: var(--orange-tint); }
+.step3-no { font-size: 1.1rem; font-weight: 800; color: var(--orange); }
+.step3-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-top: .2rem; }
+.step3-sub { font-size: .8rem; font-weight: 700; color: var(--slate); margin-bottom: .5rem; }
+.slidev-layout .step3 p { font-size: .82rem; color: var(--slate); line-height: 1.5; margin: 0; flex: 1; word-break: keep-all; }
+.step3-like { margin-top: .7rem; font-size: .72rem; color: var(--gray); }
+.step3-like::before { content: '비유 · '; font-weight: 700; }
+.step3-arrow { align-self: center; font-size: 1.2rem; color: #cbd5e1; }
+.beam-ol { margin: .3rem 0 0; padding-left: 1.1rem; }
+.beam-ol li { font-size: .8rem; color: var(--slate); line-height: 1.5; }
+.moves { display: flex; gap: 6px; margin: .5rem 0 .6rem; }
+.moves span { font-size: .74rem; font-weight: 700; background: #fff; border: 1px solid #c6d8f7; color: #1e4fa8; border-radius: 7px; padding: 3px 8px; }
+.moves span.stop { background: #fbe7b7; border-color: #fbe7b7; color: var(--navy); }
+.il-table { width: 100%; border-collapse: collapse; font-size: .74rem; }
+.slidev-layout .il-table th { background: transparent; color: var(--gray); font-weight: 700; text-align: left; padding: 3px 6px; border-bottom: 1px solid #e2e8f0; }
+.il-table td { padding: 4px 6px; color: var(--slate); border-bottom: 1px solid #eef1f5; }
+.il-table tr.stop td { background: #fdf4e3; }
+.big-num { font-size: 1.9rem; font-weight: 800; color: var(--orange); line-height: 1.1; }
+.vs-row { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 6px; align-items: stretch; }
+.vs-row > span { align-self: center; color: #cbd5e1; text-align: center; }
+.vs-l, .vs-r { border-radius: 12px; padding: .55rem .8rem; display: flex; flex-direction: column; }
+.vs-l { background: #f8fafc; } .vs-r { background: #f0f5fd; }
+.vs-l b, .vs-r b { font-size: .84rem; color: var(--navy); }
+.vs-r b { color: #1e4fa8; }
+.vs-l small, .vs-r small { font-size: .7rem; color: var(--slate); margin-top: 2px; word-break: keep-all; }
+.vs-head { order: -1; display: grid; grid-template-columns: 1fr 18px 1fr; gap: 6px; font-size: .72rem; font-weight: 800; color: var(--gray); }
+.vs-head span:last-child { grid-column: 3; color: #1e4fa8; }
+.stat { background: #f8fafc; border-radius: 16px; padding: 1rem 1.1rem; }
+.stat-k { font-size: .78rem; font-weight: 700; color: var(--slate); }
+.stat-v { font-size: 2.6rem; font-weight: 800; line-height: 1.1; margin-top: .3rem; }
+.stat-v small { font-size: 1rem; margin-left: 2px; }
+.stat-s { font-size: .76rem; color: var(--slate); margin-top: .1rem; }
+.stat-c { font-size: .7rem; color: var(--gray); margin-top: .7rem; padding-top: .6rem; border-top: 1px dashed #e2e8f0; line-height: 1.5; }
+.why { background: #f8fafc; border-radius: 16px; padding: 1rem 1.1rem; display: flex; flex-direction: column; }
+.why-n { font-size: 1rem; font-weight: 800; color: var(--orange); }
+.why h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: .2rem 0 .4rem; }
+.slidev-layout .why p { font-size: .8rem; color: var(--slate); line-height: 1.55; margin: 0; flex: 1; word-break: keep-all; }
+.why-num { margin-top: .8rem; font-size: .9rem; color: var(--gray); }
+.why-num b { color: var(--orange); font-size: 1.1rem; }
+.lim { display: flex; gap: 10px; align-items: flex-start; background: #f8fafc; border-radius: 12px; padding: .6rem .8rem; }
+.lim-x { flex: none; font-size: .85rem; font-weight: 800; color: var(--red); width: 1rem; }
+.lim b { font-size: .84rem; color: var(--navy); display: block; }
+.lim small { font-size: .7rem; color: var(--slate); line-height: 1.45; word-break: keep-all; }
+.next-ul { margin: .4rem 0 0; padding-left: 1rem; }
+.next-ul li { font-size: .8rem; color: var(--slate); line-height: 1.55; margin-bottom: .5rem; }
+.concl { font-size: 1.35rem; color: #e2e8f0; line-height: 1.6; margin-top: 1rem; }
+.concl b { color: var(--amber); }
+.slidev-layout p.note { font-size: .72rem; color: var(--gray); text-align: center; line-height: 1.5; margin: .8rem 0 0; }
+.beam-wrap { transform: scale(.82); transform-origin: top left; margin-left: 52px; height: 250px; }
+.lim small { display: block; margin-top: 2px; }
