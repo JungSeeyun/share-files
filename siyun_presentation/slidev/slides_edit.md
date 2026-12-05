@@ -15,6 +15,7 @@ class: dark-bg
 <div>
   <div class="text-5xl font-extrabold leading-tight">신규 반입을 고려한<br/>컨테이너 사전 재배치</div>
   <p class="mt-6 text-lg" style="color:#cadce8">모방학습과 강화학습(PPO)을 결합한 재배치 정책 학습</p>
+  <p class="cover-team">이예은 · 정시윤 · 강석현</p>
 </div>
 <div>
   <div class="flex justify-end mb-2"><div class="stack"><div class="box new">5</div></div></div>
