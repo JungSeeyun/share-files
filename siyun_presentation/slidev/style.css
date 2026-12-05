@@ -288,3 +288,15 @@
 .score-eg { display: flex; align-items: center; gap: 14px; }
 .slidev-layout .score-eg p { font-size: .8rem; line-height: 1.6; margin: 0; word-break: keep-all; }
 .slidev-layout p.score-why { font-size: .7rem; color: var(--slate); line-height: 1.6; margin: 0; word-break: keep-all; }
+
+/* 팀 실험 지도 */
+.tmap-head { display: flex; justify-content: space-between; align-items: flex-end; margin: -1.2rem 0 .6rem; }
+.tmap-title { font-size: 1.6rem; font-weight: 800; color: var(--navy); }
+.tmap-title span { font-size: .7rem; font-weight: 600; color: var(--gray); margin-left: .6rem; }
+.tmap-legend { display: flex; gap: 9px; font-size: .64rem; color: var(--slate); align-items: center; }
+.tmap-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.lg { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.lg.ok { background: #e3f4ec; border: 1px solid #1f7a4f; } .lg.no { background: #eef1f5; border: 1px solid #8a96a8; }
+.lg.info { background: #e8effc; border: 1px solid #1e4fa8; } .lg.star { background: var(--amber); }
+.lg.wip { background: #fff; border: 1px dashed #8a96a8; }
+.lg-line { display: inline-block; width: 22px; border-top: 2.4px dashed #17212f; }
