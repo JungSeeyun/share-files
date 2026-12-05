@@ -10,10 +10,18 @@
 import { computed, nextTick, onUnmounted, ref, unref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
-const props = defineProps({ focus: { type: String, default: '' }, role: { type: String, default: '' } })
+const props = defineProps({ focus: { type: String, default: '' }, role: { type: String, default: '' }, plain: { type: Boolean, default: false } })
 const { $page, $nav, $renderContext } = useSlideContext()
 
 const W = 600, H = 350, CX = 300, CY = 182, R = 132, D = 106
+// plain: 큰 글씨 = 쉬운 말, 작은 회색 글씨 = 강화학습 용어
+const PLAIN = [
+  { name: 'AI (크레인)', term: '에이전트', sub: '어떤 수를 둘지 고름' },
+  { name: '한 수', term: '행동', sub: '컨테이너 옮기기 또는 멈추기' },
+  { name: '시뮬레이터', term: '환경', sub: '규칙대로 결과 계산' },
+  { name: '바뀐 야드', term: '상태', sub: '야드 + 들어올 목록' },
+  { name: '점수', term: '보상', sub: '오배치 줄인 만큼' },
+]
 // 시계 방향: 에이전트(위) → 행동 → 환경 → 상태 → 보상
 const NODES = [
   { key: 'agent', name: '에이전트', sub: '크레인 조종 AI', color: '#17212f' },
@@ -22,6 +30,7 @@ const NODES = [
   { key: 'state', name: '상태', sub: '지금 야드 모습 + 들어올 컨테이너 목록', color: '#6b7a90' },
   { key: 'reward', name: '보상', sub: '그 한 수의 점수 (오배치 줄인 만큼)', color: '#e8702a' },
 ].map((n, k) => {
+  if (props.plain) Object.assign(n, PLAIN[k])
   const a = (-90 + k * 72) * Math.PI / 180
   return { ...n, x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) }
 })
@@ -37,7 +46,7 @@ const EDGES = NODES.map((a, k) => {
   return { x1: a.x + dx / L * r, y1: a.y + dy / L * r, x2: b.x - dx / L * r, y2: b.y - dy / L * r,
            lx: mx + ox / oL * 22, ly: my + oy / oL * 22 }
 })
-const EDGE_LABELS = ['행동을 고름', '환경이 계산', '새 상태', '보상 계산', '다음 판단']
+const EDGE_LABELS = props.plain ? ['한 수 둠', '결과 계산', '바뀐 야드', '점수 계산', '보고 다음 수'] : ['행동을 고름', '환경이 계산', '새 상태', '보상 계산', '다음 판단']
 
 // ------------------------------------------------------------------ 재생 상태
 const zoom = ref(false)
@@ -85,6 +94,7 @@ onUnmounted(() => timers.forEach(clearTimeout))
            :style="{ left: n.x - D / 2 + 'px', top: n.y - D / 2 + 'px', width: D + 'px', height: D + 'px', '--c': n.color, transitionDelay: (props.focus ? 0 : k * 0.12) + 's' }">
         <b>{{ n.name }}</b>
         <small>{{ n.sub }}</small>
+        <em v-if="n.term" class="rp-term">{{ n.term }}</em>
       </div>
     </div>
 
@@ -123,6 +133,7 @@ onUnmounted(() => timers.forEach(clearTimeout))
 .rp-node.pop { opacity: 1; transform: scale(1); }
 .rp-node b { font-size: 1rem; color: var(--c); }
 .rp-node small { font-size: .58rem; color: #64748b; line-height: 1.3; margin-top: 3px; word-break: keep-all; }
+.rp-term { font-style: normal; font-size: .55rem; font-weight: 700; color: #94a3b8; margin-top: 3px; }
 .rp-node.hot { background: var(--c); }
 .rp-node.hot b, .rp-node.hot small { color: #fff; }
 .rp-detail { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }

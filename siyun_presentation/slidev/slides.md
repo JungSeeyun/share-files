@@ -244,103 +244,56 @@ layout: center
 
 ---
 
-# 강화학습 구성
+# AI는 이렇게 배운다
 
-<p class="lead">강화학습 구성은 <b>에이전트</b>, <b>환경</b>, <b>상태</b>, <b>행동</b>, <b>보상</b>이다.</p>
+<p class="lead"><span class="pick-tag">한 줄로</span><b>보고 → 한 수 두고 → 점수를 받는 것을 수백만 번 반복하며, 점수가 높아지는 쪽으로 배운다</b></p>
 
-<RLPentagon />
+<RLPentagon plain />
 
-<p class="foot">한 수 두고 → 결과와 점수 받고 → 다시 한 수 · 이 반복을 문제 하나가 끝날 때까지 (멈추기 또는 이동 상한)</p>
+<p class="note">작은 회색 글씨 = 강화학습 용어 (에이전트 · 행동 · 환경 · 상태 · 보상) · 한 판 = 문제 하나 (AI가 멈추거나 이동 상한에 닿으면 끝)</p>
 
 <!--
-**강화학습은 AI가 한 수 두고, 결과와 점수를 받고, 다시 한 수 두는 반복입니다.** 그 반복을 다섯 가지 요소가 만듭니다.
+**강화학습은 AI가 보고, 한 수 두고, 점수를 받는 것을 수백만 번 반복하면서, 점수가 높아지는 쪽으로 배우는 방법입니다.**
 
-**에이전트**는 크레인을 움직이는 AI, **행동**은 무엇을 어디로 옮길지 또는 멈출지, **환경**은 야드 시뮬레이터, **상태**는 지금 야드 모습, **보상**은 그 한 수의 점수입니다. 이 중 핵심 세 가지를 보겠습니다.
+그림처럼 크레인을 움직이는 AI가 한 수를 둡니다. 한 수는 컨테이너 하나를 옮기거나, 그만 멈추는 것입니다. 그러면 시뮬레이터가 결과를 계산해서 바뀐 야드와 그 한 수의 점수를 돌려주고, AI는 그걸 보고 다음 수를 둡니다. 작은 회색 글씨는 강화학습에서 쓰는 이름입니다.
 -->
 
 ---
 
-# 보상
+# 점수 규칙
 
-<RLPentagon focus="reward" role="한 수를 둘 때마다 시뮬레이터가 주는 점수 → AI는 이 점수의 합이 커지는 쪽으로 행동 확률을 고친다">
+<p class="lead"><span class="pick-tag">한 줄로</span><b>오배치를 줄인 만큼 점수를 받고, 옮길 때마다 0.1점을 낸다</b></p>
+
 <div class="grid grid-cols-[1.15fr_1fr] gap-6 items-start">
 <div class="flex flex-col gap-3">
-  <div class="formula"><div class="formula-kicker">오배치를 줄인 만큼 받는 점수</div>보상 = <span class="k-blue">M(옮기기 전) − M(옮긴 후)</span> <span class="muted">− 0.1</span></div>
-  <div class="card soft">
-    <h3>M = 예상 오배치</h3>
-    <p>지금 멈추면 결국 생길 오배치 수 (새 컨테이너를 자동 규칙대로 다 쌓은 뒤) → <b>한 수마다 새 컨테이너까지 생각한 점수</b></p>
+  <div class="formula"><div class="formula-kicker">한 수의 점수</div>줄인 오배치 <span class="muted">− 0.1 × 옮긴 횟수</span></div>
+  <div class="card soft score-eg">
+    <div>
+      <div class="text-xs font-bold k-blue mb-1">앞의 예 · 미리 한 번 옮기면</div>
+      <YardFrame :stacks="[[6,3],[8,5,2],[7,4,3],[9,8,1],[10,9]]" :mark="['2-2','4-1']" />
+    </div>
+    <p>3번을 <b>한 번</b> 옮겨 오배치 1개를 막음<br/>→ 1 − 0.1 = <b class="k-green">+0.9점</b></p>
   </div>
+  <p class="score-why"><b>오배치</b>는 새 컨테이너까지 자동 규칙으로 다 쌓은 뒤를 기준으로 셈 → 한 수마다 <b>앞으로 들어올 것까지 생각한 점수</b><br/><b>0.1</b>은 오배치 1개(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"</p>
 </div>
 <div class="flex flex-col gap-2">
-  <div class="ex"><span>M 20 → 18 (2개 줄임) · 2 − 0.1</span><b class="k-green">+1.9</b></div>
-  <div class="ex"><span>M 20 → 17 (3개 줄임) · 3 − 0.1</span><b class="k-green">+2.9</b></div>
-  <div class="ex"><span>멈추기 (더 옮기지 않음)</span><b>0</b></div>
-</div>
-</div>
-<div class="card soft gamma"><p><b>할인율 γ = 1로 정한 이유</b> <span class="muted">(할인율 = 나중 점수를 얼마나 깎아서 볼지)</span> · 한 판은 반드시 끝나므로 할인 없이 더해야 보상의 합이 우리가 원하는 최종 점수와 같아짐. 학습 곡선이 심하게 흔들리면 γ = 0.999와 보상식 조정 고려</p></div>
-</RLPentagon>
-
-<!--
-**보상은 오배치를 줄인 만큼 주는 점수입니다.**
-
-기준은 M, '지금 멈추면 결국 오배치가 몇 개 생기는가'입니다. 옮겨서 M이 2개 줄면, 2점에서 이동 비용 0.1을 빼 1.9점입니다.
-
-할인율은 나중 점수를 얼마나 깎아서 볼지 정하는 값인데, 1로 두었습니다. 한 판은 반드시 끝나기 때문에, 깎지 않고 다 더해야 **총점이 우리가 원하는 점수와 정확히 같아집니다.**
--->
-
----
-
-# 패널티
-
-<RLPentagon focus="penalty" role="보상에서 빼는 값 → 쓸데없이 옮기거나 끝없이 옮기지 않도록 학습에 브레이크를 건다">
-<div class="grid grid-cols-2 gap-5">
-  <div class="pen">
-    <div class="pen-num k-orange">−0.1</div>
-    <div class="pen-title">① 옮길 때마다</div>
-    <p><b>왜?</b> 크레인을 움직이는 비용 → 쓸데없는 이동을 줄이려고</p>
-    <p class="pen-note">오배치 1개 줄이면 <span class="nw">1 − 0.1 = <b class="k-green">+0.9</b></span> 이득 · 못 줄이면 <b>−0.1</b> 손해 · 오히려 늘리면 <span class="nw">−1 − 0.1 = <b class="k-red">−1.1</b></span></p>
-    <p class="pen-why"><b>왜 0.1?</b> 오배치 1개(1점)보다 훨씬 작게 → "줄일 수 있으면 옮기고, 못 줄이면 멈춰라"를 배우게 하는 크기</p>
-  </div>
-  <div class="pen">
-    <div class="pen-num k-slate">× 3</div>
-    <div class="pen-title">② 이동 상한 (강제 종료)</div>
-    <p><b>왜?</b> 학습 초반 AI는 멈출 줄 몰라 끝없이 옮김</p>
-    <p class="pen-note">처음 컨테이너 수 × 3번에 닿으면 판을 강제로 끝냄</p>
-    <p class="pen-why"><b>왜 × 3?</b> 끝없이 옮기는 것만 끊는 넉넉한 크기. 로그에 상한 도달 비율을 기록해, 학습 후에도 자주 닿으면 상한 부족 또는 멈춤 학습 실패로 판단</p>
+  <div class="ex"><span>오배치 1개 줄임</span><b class="k-green">+0.9</b></div>
+  <div class="ex"><span>옮겼는데 못 줄임</span><b>−0.1</b></div>
+  <div class="ex"><span>오히려 1개 늘림</span><b class="k-red">−1.1</b></div>
+  <div class="ex"><span>멈추기</span><b>0</b></div>
+  <div class="card soft mt-2">
+    <h3>안전장치 2가지</h3>
+    <p>① 못 하는 수는 아예 가림 (앞의 Maskable)<br/>② 처음 컨테이너 수 × 3번 옮기면 판을 강제로 끝냄</p>
   </div>
 </div>
-</RLPentagon>
+</div>
 
 <!--
-**패널티는 AI가 쓸데없이 옮기지 않게 하는 브레이크이고, 두 가지입니다.**
+**점수는 오배치를 줄인 만큼 받고, 옮길 때마다 0.1점을 내도록 정했습니다.**
 
-첫째, 옮길 때마다 0.1점을 뺍니다. 오배치 하나의 1점보다 훨씬 작아서, **줄일 수 있으면 옮기고, 못 줄이면 멈추는 것**을 배웁니다. 둘째, 처음 컨테이너 수의 3배만큼 옮기면 판을 강제로 끝내서, 끝없이 옮기는 것을 막습니다.
--->
+앞의 예에서 3번을 한 번 옮겨 오배치 1개를 막았죠. 그래서 이 한 수는 1에서 0.1을 뺀 **0.9점**입니다. 못 줄이면 마이너스 0.1점, 오히려 늘리면 마이너스 1.1점, 멈추면 0점입니다. 오배치는 새 컨테이너까지 다 쌓은 뒤를 기준으로 세서, AI는 한 수마다 **앞으로 들어올 것까지 생각한 점수**를 받습니다. 그리고 못 하는 수는 아예 가리고, 처음 컨테이너 수의 3배만큼 옮기면 판을 강제로 끝냅니다.
 
----
-
-# 행동 마스크
-
-<RLPentagon focus="action" role="매 순간 시뮬레이터가 둘 수 있는 행동 목록을 알려 줌 → AI는 그 안에서만 골라 헛된 시도 없이 배운다">
-<div class="grid grid-cols-[1.2fr_1fr] gap-6 items-start">
-<div class="mask-grid">
-  <div class="mask"><span class="x">✕</span><div><b>빈 줄에서 꺼내기</b><small>꺼낼 컨테이너가 없음</small></div></div>
-  <div class="mask"><span class="x">✕</span><div><b>꽉 찬 줄에 놓기</b><small>6층까지 차 있음</small></div></div>
-  <div class="mask"><span class="x">✕</span><div><b>같은 줄로 옮기기</b><small>의미 없는 행동</small></div></div>
-  <div class="mask"><span class="x">✕</span><div><b>방금 놓은 것 바로 다시 들기</b><small>왔다 갔다 반복 방지</small></div></div>
-  <div class="mask"><span class="x">✕</span><div><b>새 컨테이너 쌓기</b><small>자동 규칙이 담당</small></div></div>
-  <div class="mask"><span class="x">✕</span><div><b>없는 줄 사용</b><small>줄 수가 다른 문제를 한 모델로 풀 때만</small></div></div>
-</div>
-<div class="flex flex-col gap-4">
-  <div class="card soft"><h3>어떻게?</h3><p>매 순간 6가지 규칙으로 가능한 행동만 표시 → 나머지는 <b>고를 확률 0</b></p></div>
-  <div class="card soft"><h3>예</h3><p>4줄이 비어 있으면 "4줄에서 꺼내기"는 아예 고를 수 없음 → 연습을 <b>가능한 행동에만</b> 씀</p></div>
-  <div class="card soft"><h3>멈추기는?</h3><p>언제나 가능 (가리지 않음)</p></div>
-</div>
-</div>
-</RLPentagon>
-
-<!--
-**행동 마스크는 지금 할 수 있는 행동만 남겨서, 헛된 시도 없이 배우게 하는 규칙입니다.** 빈 줄에서 꺼내기, 꽉 찬 줄에 놓기, 방금 놓은 것을 바로 다시 들기처럼 의미 없는 행동 여섯 가지를 가립니다.
+> 질문 대비 (말하지 않음): 할인율 γ = 1 → 한 판은 반드시 끝나므로 할인 없이 더해야 점수 합이 최종 점수와 같아짐 (흔들리면 0.999와 보상식 조정 고려). 상한 × 3 → 끝없이 옮기는 것만 끊는 넉넉한 크기, 로그의 상한 도달 비율로 부족 여부 판단. 0.1 → 오배치 1개(1점)보다 훨씬 작게 해서 "줄일 수 있으면 옮기고 못 줄이면 멈춰라". 가리는 수 6가지 → 빈 줄에서 꺼내기, 꽉 찬 줄에 놓기, 같은 줄로 옮기기, 방금 놓은 것 바로 다시 들기, 새 컨테이너 쌓기(자동 규칙 담당), 없는 줄 사용.
 -->
 
 ---
@@ -374,12 +327,12 @@ class: dark-bg
 # 환경 세팅 완료
 
 <div class="grid grid-cols-3 gap-4 mt-6">
-  <div class="card" style="background:#243247;border:2px solid var(--blue)"><div class="font-bold text-lg k-blue">강화학습 구성</div><p style="color:#cadce8">에이전트 · 환경 · 상태 · 행동 · 보상</p></div>
-  <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">배울 기준</div><p style="color:#cadce8">보상 · 패널티 · 행동 마스크 (MaskablePPO)</p></div>
+  <div class="card" style="background:#243247;border:2px solid var(--blue)"><div class="font-bold text-lg k-blue">배우는 방식</div><p style="color:#cadce8">보고 → 한 수 → 점수, 수백만 번 반복 (MaskablePPO)</p></div>
+  <div class="card" style="background:#243247;border:2px solid var(--orange)"><div class="font-bold text-lg k-orange">점수 규칙</div><p style="color:#cadce8">줄인 오배치 − 0.1 × 옮긴 횟수 · 안전장치 2가지</p></div>
   <div class="card" style="background:#243247;border:2px solid var(--teal)"><div class="font-bold text-lg k-teal">연습 문제</div><p style="color:#cadce8">무작위형 + 시나리오형 1,350가지</p></div>
 </div>
 <p class="mt-10 text-2xl font-bold k-amber">다음 · 04 학습</p>
 
 <!--
-이렇게 배울 기준과 연습 문제까지 준비를 마쳤습니다. 이제 실제로 어떻게 학습했는지 말씀드리겠습니다.
+이렇게 배우는 방식과 점수 규칙, 연습 문제까지 준비를 마쳤습니다. 이제 실제로 어떻게 학습했는지 말씀드리겠습니다.
 -->

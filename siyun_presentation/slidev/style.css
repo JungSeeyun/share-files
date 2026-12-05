@@ -284,3 +284,7 @@
 .how4 div { display: flex; gap: 8px; font-size: .68rem; line-height: 1.4; }
 .how4 b { flex: none; width: 92px; font-size: .7rem; }
 .how4 span { color: var(--slate); word-break: keep-all; }
+/* 점수 규칙 */
+.score-eg { display: flex; align-items: center; gap: 14px; }
+.slidev-layout .score-eg p { font-size: .8rem; line-height: 1.6; margin: 0; word-break: keep-all; }
+.slidev-layout p.score-why { font-size: .7rem; color: var(--slate); line-height: 1.6; margin: 0; word-break: keep-all; }
