@@ -305,3 +305,4 @@
 .div-flow { display: flex; align-items: center; gap: 8px; margin-top: 2.2rem; flex-wrap: wrap; }
 .div-flow span { font-size: .78rem; font-weight: 700; color: #cadce8; border: 1px solid rgba(202, 220, 232, .28); border-radius: 999px; padding: 4px 12px; }
 .div-flow i { font-style: normal; color: #6b7a90; font-size: .8rem; }
+.cond-chip { display: inline-block; margin-left: .7rem; font-size: .66rem; font-weight: 700; color: var(--slate); background: #eef1f5; border-radius: 999px; padding: 2px 10px; vertical-align: 2px; }

@@ -297,7 +297,7 @@ class: dark-bg
 
 # 처음 결과
 
-<p class="lead"><span class="pick-tag">한 줄로</span><b>PPO만으로 배우게 했더니, 단순 규칙보다도 못했다</b></p>
+<p class="lead"><span class="pick-tag">한 줄로</span><b>PPO만으로 배우게 했더니, 단순 규칙보다도 못했다</b><span class="cond-chip">실험 조건 · 스택 10개 × 6층</span></p>
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-6 items-start mt-2">
 <div class="card soft">
@@ -343,7 +343,7 @@ class: dark-bg
     <div class="step3-title">빔 탐색</div>
     <div class="step3-sub">모범 답안 만들기</div>
     <p>여러 길을 따져 보는 방법으로 연습 문제를 풀어 <b>좋은 풀이</b>를 모음</p>
-    <div class="step3-like">선생님이 푼 풀이</div>
+    <div class="step3-like">잘 푸는 사람의 풀이 모으기</div>
   </div>
   <div class="step3-arrow">→</div>
   <div class="step3">
@@ -437,9 +437,9 @@ class: dark-bg
     <div class="text-xs font-bold k-orange">시험 점수 (무작위형)</div>
     <div class="flex items-end gap-6 mt-1">
       <div><div class="big-num">11.20</div><div class="text-xs muted">모방학습 모델</div></div>
-      <div class="pb-1"><div class="text-lg font-bold" style="color:var(--slate)">11.00</div><div class="text-xs muted">선생 (빔 16)</div></div>
+      <div class="pb-1"><div class="text-lg font-bold" style="color:var(--slate)">11.00</div><div class="text-xs muted">빔 탐색 (폭 16)</div></div>
     </div>
-    <p class="mt-1">처음 PPO 모델(3.36)의 3배 이상, <b>선생 수준까지</b> 올라옴</p>
+    <p class="mt-1">처음 PPO 모델(3.36)의 3배 이상, <b>빔 탐색 수준까지</b> 올라옴</p>
   </div>
 </div>
 </div>
@@ -447,7 +447,7 @@ class: dark-bg
 <!--
 **모방학습은 같은 상황에서 모범 답안과 같은 수를 고르도록 배우는 것입니다.**
 
-풀이 하나를 "상황과 정답 수" 장면으로 쪼개고, 마지막 멈추기도 정답에 넣어 언제 멈출지도 배웁니다. 무작위형과 시나리오형 각각 1만 문제, 합쳐서 약 25만 장면으로 배운 모방학습 모델은 **11.20점**으로, 선생인 빔 탐색 수준까지 올라왔습니다.
+풀이 하나를 "상황과 정답 수" 장면으로 쪼개고, 마지막 멈추기도 정답에 넣어 언제 멈출지도 배웁니다. 무작위형과 시나리오형 각각 1만 문제, 합쳐서 약 25만 장면으로 배운 모방학습 모델은 **11.20점**으로, 모범 답안을 만든 빔 탐색 수준까지 올라왔습니다.
 -->
 
 ---
@@ -456,12 +456,12 @@ class: dark-bg
 
 # ③ PPO 파인튜닝
 
-<p class="lead"><span class="pick-tag">한 줄로</span><b>따라 배우기만으로는 선생을 넘기 어려워서, 혼자 풀며 점수로 다듬는다</b></p>
+<p class="lead"><span class="pick-tag">한 줄로</span><b>따라 배우기만으로는 빔 탐색을 넘기 어려워서, 혼자 풀며 점수로 다듬는다</b></p>
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-6 items-start">
 <div class="flex flex-col gap-2">
-  <div class="vs-row"><div class="vs-l"><b>선생만큼만 잘함</b><small>정답이 선생의 수라서 선생 수준에서 멈춤</small></div><span>→</span><div class="vs-r"><b>선생보다 잘하게 됨</b><small>선생과 상관없이 점수가 오르는 쪽으로 고침</small></div></div>
-  <div class="vs-row"><div class="vs-l"><b>선생이 지나간 상황만 연습</b><small>선생과 다른 수를 두면 처음 보는 상황</small></div><span>→</span><div class="vs-r"><b>자기가 만나는 상황에서 연습</b><small>자기가 둔 수 다음 상황에서 직접 연습</small></div></div>
+  <div class="vs-row"><div class="vs-l"><b>빔 탐색만큼만 잘함</b><small>정답이 빔 탐색의 수라서 그 수준에서 멈춤</small></div><span>→</span><div class="vs-r"><b>빔 탐색보다 잘하게 됨</b><small>빔 탐색과 상관없이 점수가 오르는 쪽으로 고침</small></div></div>
+  <div class="vs-row"><div class="vs-l"><b>빔 탐색이 지나간 상황만 연습</b><small>빔 탐색과 다른 수를 두면 처음 보는 상황</small></div><span>→</span><div class="vs-r"><b>자기가 만나는 상황에서 연습</b><small>자기가 둔 수 다음 상황에서 직접 연습</small></div></div>
   <div class="vs-row"><div class="vs-l"><b>왜 좋은 수인지 모름</b><small>결과는 안 보고 같은지만 봄</small></div><span>→</span><div class="vs-r"><b>결과를 보고 배움</b><small>점수가 좋았던 수를 더 자주</small></div></div>
   <div class="vs-head"><span>따라 배우기 (IL)의 한계</span><span>PPO로 보완</span></div>
 </div>
@@ -474,15 +474,15 @@ class: dark-bg
       <div class="text-xl" style="color:#cbd5e1">→</div>
       <div><div class="big-num">12.06</div><div class="text-xs muted">IL + PPO (최종)</div></div>
     </div>
-    <p class="mt-1">선생(빔 16 · 11.00)도, 빔 64(11.40)도 넘음</p>
+    <p class="mt-1">빔 탐색 폭 16(11.00)도, 폭 64(11.40)도 넘음</p>
   </div>
 </div>
 </div>
 
 <!--
-**따라 배우기만 하면 선생 수준에서 멈춰서, PPO로 혼자 풀며 다듬었습니다.**
+**따라 배우기만 하면 빔 탐색 수준에서 멈춰서, PPO로 혼자 풀며 다듬었습니다.**
 
-모방학습 모델이 직접 풀고, 같은 점수 규칙으로 점수를 보며 조금씩 고치는 것을 파인튜닝이라고 합니다. 그 결과 **12.06점**으로, 선생은 물론 더 넓게 따지는 빔 탐색 폭 64보다도 높아졌습니다.
+모방학습 모델이 직접 풀고, 같은 점수 규칙으로 점수를 보며 조금씩 고치는 것을 파인튜닝이라고 합니다. 그 결과 **12.06점**으로, 모범 답안을 만든 빔 탐색 폭 16은 물론, 더 넓게 따지는 폭 64보다도 높아졌습니다.
 -->
 
 ---
@@ -500,7 +500,7 @@ class: dark-bg
     { label: 'IL + PPO (최종)', value: 12.06, kind: 'ours' },
     { label: 'IL', value: 11.20, kind: 'ours' },
     { label: '빔 64', value: 11.40, kind: 'beam' },
-    { label: '빔 16 (선생)', value: 11.00, kind: 'beam' },
+    { label: '빔 16 (모범 답안)', value: 11.00, kind: 'beam' },
     { label: '단순 규칙', value: 6.86, kind: 'base' },
     { label: '처음 PPO 모델', value: 3.36, kind: 'weak' },
   ]" />
@@ -511,7 +511,7 @@ class: dark-bg
     { label: 'IL + PPO (최종)', value: 12.55, kind: 'ours' },
     { label: 'IL', value: 11.50, kind: 'ours' },
     { label: '빔 64', value: 11.97, kind: 'beam' },
-    { label: '빔 16 (선생)', value: 11.48, kind: 'beam' },
+    { label: '빔 16 (모범 답안)', value: 11.48, kind: 'beam' },
     { label: '단순 규칙', value: 7.30, kind: 'base' },
     { label: '처음 PPO 모델', value: 4.76, kind: 'weak' },
   ]" />
@@ -602,7 +602,7 @@ class: dark-bg
 
 # 왜 잘 됐나
 
-<p class="lead"><span class="pick-tag">한 줄로</span><b>모범 답안으로 좋은 출발을 하고, 점수로 선생을 넘었다</b></p>
+<p class="lead"><span class="pick-tag">한 줄로</span><b>모범 답안으로 좋은 출발을 하고, 점수로 빔 탐색을 넘었다</b></p>
 
 <div class="grid grid-cols-3 gap-5 mt-2">
   <div class="why">
@@ -613,8 +613,8 @@ class: dark-bg
   </div>
   <div class="why">
     <div class="why-n">2</div>
-    <h3>점수로 선생을 넘음</h3>
-    <p>따라 하기만 하면 선생 수준에서 멈추지만, PPO가 점수를 직접 보며 더 좋은 수를 찾음</p>
+    <h3>점수로 빔 탐색을 넘음</h3>
+    <p>따라 하기만 하면 빔 탐색 수준에서 멈추지만, PPO가 점수를 직접 보며 더 좋은 수를 찾음</p>
     <div class="why-num">11.20 → <b>12.06</b></div>
   </div>
   <div class="why">
@@ -628,7 +628,7 @@ class: dark-bg
 <p class="note mt-5">숫자 = 무작위형 시험 점수 · 시간 = 빔 64 → 최종 모델</p>
 
 <!--
-마지막으로 해석과 한계입니다. **모범 답안으로 좋은 출발을 하고, 점수로 선생을 넘었기 때문입니다.**
+마지막으로 해석과 한계입니다. **모범 답안으로 좋은 출발을 하고, 점수로 빔 탐색을 넘었기 때문입니다.**
 
 따라 배워서 처음부터 헤매지 않았고, PPO가 점수를 직접 보며 더 좋은 수를 찾았습니다. 그리고 배운 뒤에는 바로 답을 내서 빠릅니다.
 -->
