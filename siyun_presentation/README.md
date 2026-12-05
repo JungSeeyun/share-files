@@ -4,9 +4,8 @@
 |---|---|
 | `시윤_파트1_발표.pptx` | PowerPoint 버전 (본편 16장 + 질문 대비 부록 2장, 모든 장에 발표 대본이 '슬라이드 노트'로 들어 있음) |
 | `slidev/slides.md`, `slidev/style.css` | Slidev 버전 (같은 내용, 대본은 발표자 모드 노트) |
-| **`발표자료.pdf`** | **최종 앞 발표 자료 (Slidev 에서 뽑은 PDF, 15쪽)** |
-| **`발표자료_뒤.pdf`** | **뒤 발표 자료 (04 학습 ~ 06 해석·한계, 14쪽). 원본 `slidev/slides_back.md`** |
-| **`발표_스크립트.md`** | **앞+뒤 합친 발표 대본 (약 8분 30초, 10분 이내) — 두괄식 · "~습니다" 체, 쪽마다 시간, 두 Slidev 발표자 노트에도 있음** |
+| **`발표자료.pdf`** | **최종 발표 자료 통합본 (앞+뒤, 22쪽). 구간 표지 없이 모든 쪽 위쪽 가운데에 작은 목차** |
+| **`발표_스크립트.md`** | **통합본 22쪽 발표 대본 (약 8분 10초, 10분 이내) — 두괄식 · "~습니다" 체, 쪽마다 시간, 두 Slidev 발표자 노트에도 있음** |
 | `선택_이유_정리.md` | 모든 설정값 · 방법을 왜 그렇게 했는지 (팀원 3명 브랜치 근거, 근거 종류 표시, 근거 없는 항목 목록) |
 | `팀_실험_역사.md` · `팀_실험_지도.png/.pdf` | 팀원별 실험 역사와 한눈에 보는 그림 (원본 `slidev/team_map.md`) |
 | `build/build_pptx.js` | PowerPoint 파일을 다시 만드는 스크립트 |
@@ -77,4 +76,10 @@ PowerPoint 에서 직접 고쳐도 됩니다 (제목은 레이아웃 자리 표�
 | 14 | 결론 | |
 
 숫자 출처: 최종 모델 = `experiment/l2br-plus` 의 IL+PPO 2M (기본 풀이, 시드 3개 평균) `experiments/l2br_plus/results/RESULTS.md` · 처음 PPO / 미리보기 = `exp/finT` `experiments/improve_m10` · 최적값 비교 = `optimal-gap` `experiments/optimal_gap/README.md`
-PDF 다시 뽑기: `npx @slidev/cli export slides_back.md --output ../발표자료_뒤.pdf --wait 2500`
+(통합 후에는 `slides.md` 하나로 뽑음)
+
+## 2026-12-05 통합본
+
+- 앞(`slides.md`)과 뒤(`slides_back.md`)를 `slidev/slides.md` 하나로 합침 (22쪽). 뒤 파일과 `발표자료_뒤.pdf`는 지움 (share-files git 기록에 남아 있음)
+- 구간 표지 7장(01~06)을 빼고, 대신 모든 쪽 위쪽 가운데에 작고 연한 목차(`components/SecBar.vue`, 지금 구간만 주황)를 넣음
+- 위의 '슬라이드 구성' 표의 쪽 번호는 통합 전 기준. 통합본 쪽 번호와 구간은 `발표_스크립트.md` 맨 위 표 참고
