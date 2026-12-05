@@ -300,3 +300,8 @@
 .lg.info { background: #e8effc; border: 1px solid #1e4fa8; } .lg.star { background: var(--amber); }
 .lg.wip { background: #fff; border: 1px dashed #8a96a8; }
 .lg-line { display: inline-block; width: 22px; border-top: 2.4px dashed #17212f; }
+/* 구분 페이지 (수정본) */
+.div-kicker { font-size: .9rem; font-weight: 800; color: var(--amber); letter-spacing: .04em; }
+.div-flow { display: flex; align-items: center; gap: 8px; margin-top: 2.2rem; flex-wrap: wrap; }
+.div-flow span { font-size: .78rem; font-weight: 700; color: #cadce8; border: 1px solid rgba(202, 220, 232, .28); border-radius: 999px; padding: 4px 12px; }
+.div-flow i { font-style: normal; color: #6b7a90; font-size: .8rem; }

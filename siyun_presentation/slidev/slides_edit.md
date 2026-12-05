@@ -277,6 +277,21 @@ Maskable은 빈 줄에서 꺼내기처럼 지금 못 하는 수를 가리고, PP
 -->
 
 ---
+class: dark-bg
+---
+
+<div class="h-full flex flex-col justify-center">
+  <div class="div-kicker">이제부터</div>
+  <div class="text-5xl font-extrabold leading-tight mt-2">시뮬레이션 실험</div>
+  <p class="mt-5 text-lg" style="color:#cadce8">만든 환경에서 모델을 학습시키고, 결과를 확인합니다</p>
+  <div class="div-flow"><span>PPO 단독 학습</span><i>→</i><span>빔 탐색</span><i>→</i><span>모방학습</span><i>→</i><span>PPO 파인튜닝</span><i>→</i><span>결과 · 한계</span></div>
+</div>
+
+<!--
+이제부터는 이 환경에서 시뮬레이션을 돌려 모델을 학습시킨 실험입니다. PPO만으로 학습해 본 결과부터, 빔 탐색, 모방학습, 파인튜닝, 그리고 결과와 한계 순서로 말씀드리겠습니다.
+-->
+
+---
 
 <SecBar :no="4" />
 
@@ -309,7 +324,7 @@ Maskable은 빈 줄에서 꺼내기처럼 지금 못 하는 수를 가리고, PP
 </div>
 
 <!--
-이제 이 환경에서 어떻게 학습했는지 보겠습니다. **PPO만으로 배우게 했더니, 단순 규칙보다도 못했습니다.**
+**PPO만으로 배우게 했더니, 단순 규칙보다도 못했습니다.**
 
 강화학습 모델은 3.36점, 매번 당장 가장 좋은 한 수만 두는 단순 규칙은 6.86점이었습니다. 수마다 결과를 미리 보여 주는 정보를 더해도 6.70점이었습니다. 고를 수 있는 수가 90가지나 돼서, 혼자서는 좋은 수를 우연히 찾기 어렵기 때문입니다.
 -->
