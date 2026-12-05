@@ -283,7 +283,7 @@ class: dark-bg
 <div class="h-full flex flex-col justify-center">
   <div class="div-kicker">이제부터</div>
   <div class="text-5xl font-extrabold leading-tight mt-2">시뮬레이션 실험</div>
-  <p class="mt-5 text-lg" style="color:#cadce8">만든 환경에서 모델을 학습시키고, 결과를 확인합니다</p>
+  <p class="mt-5 text-lg" style="color:#cadce8">만든 환경에서 모델을 학습시키고, 결과 확인</p>
   <div class="div-flow"><span>PPO 단독 학습</span><i>→</i><span>빔 탐색</span><i>→</i><span>모방학습</span><i>→</i><span>PPO 파인튜닝</span><i>→</i><span>결과 · 한계</span></div>
 </div>
 
