@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 컨테이너 야드, 미리 정리하기
+title: 신규 반입을 고려한 컨테이너 사전 재배치
 info: 문제 인식 · 주제 설정 · 환경 세팅 · 학습 · 결과 · 해석과 한계
 fonts:
   sans: Noto Sans KR
@@ -13,8 +13,8 @@ class: dark-bg
 
 <div class="flex h-full items-center justify-between">
 <div>
-  <div class="text-5xl font-extrabold leading-tight">컨테이너 야드,<br/>미리 정리하기</div>
-  <p class="mt-6 text-lg" style="color:#cadce8">새로 들어올 컨테이너와 옮기는 횟수까지 생각하는 강화학습</p>
+  <div class="text-5xl font-extrabold leading-tight">신규 반입을 고려한<br/>컨테이너 사전 재배치</div>
+  <p class="mt-6 text-lg" style="color:#cadce8">모방학습과 강화학습(PPO)을 결합한 재배치 정책 학습</p>
 </div>
 <div>
   <div class="flex justify-end mb-2"><div class="stack"><div class="box new">5</div></div></div>
