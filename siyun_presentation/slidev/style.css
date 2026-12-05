@@ -279,3 +279,8 @@
 .slidev-layout p.note { font-size: .72rem; color: var(--gray); text-align: center; line-height: 1.5; margin: .8rem 0 0; }
 .beam-wrap { transform: scale(.82); transform-origin: top left; margin-left: 52px; height: 250px; }
 .lim small { display: block; margin-top: 2px; }
+.slidev-layout p.gray-note { font-size: .68rem; color: #94a3b8; line-height: 1.45; margin-top: .45rem; word-break: keep-all; }
+.how4 { margin-top: .7rem; padding-top: .6rem; border-top: 1px dashed #e2e8f0; display: flex; flex-direction: column; gap: 5px; }
+.how4 div { display: flex; gap: 8px; font-size: .68rem; line-height: 1.4; }
+.how4 b { flex: none; width: 92px; font-size: .7rem; }
+.how4 span { color: var(--slate); word-break: keep-all; }
