@@ -16,7 +16,7 @@ const { $page, $nav, $renderContext } = useSlideContext()
 const W = 600, H = 350, CX = 300, CY = 182, R = 132, D = 106
 // plain: 큰 글씨 = 쉬운 말, 작은 회색 글씨 = 강화학습 용어
 const PLAIN = [
-  { name: 'AI (크레인)', term: '에이전트', sub: '어떤 수를 둘지 고름' },
+  { name: '강화학습 모델', term: '에이전트', sub: '크레인 · 수를 고름' },
   { name: '한 수', term: '행동', sub: '컨테이너 옮기기 또는 멈추기' },
   { name: '시뮬레이터', term: '환경', sub: '규칙대로 결과 계산' },
   { name: '바뀐 야드', term: '상태', sub: '야드 + 들어올 목록' },
@@ -24,7 +24,7 @@ const PLAIN = [
 ]
 // 시계 방향: 에이전트(위) → 행동 → 환경 → 상태 → 보상
 const NODES = [
-  { key: 'agent', name: '에이전트', sub: '크레인 조종 AI', color: '#17212f' },
+  { key: 'agent', name: '에이전트', sub: '크레인 조종 모델', color: '#17212f' },
   { key: 'action', name: '행동', sub: '무엇을 어디로 옮길지 · 멈추기', color: '#2f6fdb' },
   { key: 'env', name: '환경', sub: '야드 시뮬레이터 (10줄 × 6층)', color: '#2a9d8f' },
   { key: 'state', name: '상태', sub: '지금 야드 모습 + 들어올 컨테이너 목록', color: '#6b7a90' },
